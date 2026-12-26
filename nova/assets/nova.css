@@ -6,7 +6,7 @@
 :root[data-theme=dark]{--bloc-fond:var(--primaire);--bloc-encre:var(--secondaire)}
 :root:not([data-theme=dark]){--bloc-fond:var(--secondaire);--bloc-encre:var(--primaire)}
 *,::before,::after{animation:none!important}
-.fleche,.cran,.bouton-flottant.bouton-longue,.tarifs::before{display:none!important}
+.fleche,.cran,.tarifs::before{display:none!important}
 
 /* ---------- blocs de couleur opposée, comme les bandes claires de Nova */
 .presentation:not(.mentions,.projet,.arrivee),.portfolio .vitrines,.tarifs:not(.portfolio)>:is(div.ecran,.cartes,.note.commune,.comparaison,.commande),.bonjour-vue.projet{
