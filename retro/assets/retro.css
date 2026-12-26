@@ -213,3 +213,5 @@ header.fixed{height:60px;padding-inline:12px 6px}
 .carte-montant{font-size:clamp(50px,5vw,66px)}.rangees .rangee-prix{font-size:36px}.legende h2{font-size:clamp(32px,3.2vw,42px)}
 .bonjour-vue.presentation{pointer-events:auto}
 html{scroll-padding-block:80px 60px}
+:root:has(.salut) .bouton-style:not(:hover,:focus-visible,[aria-expanded=true]){background:#ffffe1;color:#000;outline:0}
+:root[data-theme=dark]:has(.salut) .bouton-style:not(:hover,:focus-visible,[aria-expanded=true]){background:#4b0a6e;color:#fff}

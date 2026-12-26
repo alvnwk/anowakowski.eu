@@ -176,3 +176,5 @@ html[data-phrases] .liee>:last-child{border-bottom:0!important}
  .vitrine .legende h2 img{width:36px;height:36px}
  .vitrine .legende .pastille{flex:none;padding:12px 17px;font-size:13px}
 }
+:root:has(.salut) .bouton-style:not(:hover,:focus-visible,[aria-expanded=true]){border-color:color-mix(in srgb,var(--encre) 75%,transparent);outline:1px solid color-mix(in srgb,var(--encre) 38%,transparent);outline-offset:3px}
+:root:not([data-theme=dark]):has(.salut) .bouton-style:not(:hover,:focus-visible,[aria-expanded=true]){outline-color:#858585}
