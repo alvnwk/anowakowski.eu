@@ -165,3 +165,14 @@ html[data-phrases] #contenu .liee~.presentation:not(.mentions,.mentions~*) .bonj
 html[data-phrases] #contenu .liee~.presentation:not(.mentions,.mentions~*)>p.bonjour-phrase{display:flex;flex-wrap:wrap;align-content:center;column-gap:.24em}
 html[data-phrases] #contenu .liee~.presentation:not(.mentions,.mentions~*) .mot-phrase{opacity:var(--o,0)!important;translate:0 var(--y,14px)}
 html[data-phrases] .liee>:last-child{border-bottom:0!important}
+/* ---------- téléphone et tablette (écran tactile compris) */
+@media(max-width:1023px){
+ :root{--bord:0px}
+ div.fixed.origin-left{display:none}
+ .portfolio .vitrines{display:flex!important;flex-direction:column;gap:88px;padding-top:56px!important}
+ .vitrine .scene{padding-bottom:22px}
+ .vitrine .legende{flex-wrap:nowrap;gap:12px;margin-top:20px}
+ .vitrine .legende h2{font-size:clamp(23px,6.6vw,44px);gap:12px;letter-spacing:-.04em}
+ .vitrine .legende h2 img{width:36px;height:36px}
+ .vitrine .legende .pastille{flex:none;padding:12px 17px;font-size:13px}
+}
