@@ -825,3 +825,23 @@ html body :is(.entree-menu,.entree-tel):not([aria-current]) .nv-nom{position:abs
 html body nav[data-menu] .entree-menu:not([aria-current]){padding:0 13px!important}
 html body .entree-tel{position:relative;gap:18px;min-height:64px}
 .entree-tel .nv-ico{width:36px;height:36px;stroke-width:1.6}
+
+/* main qui salue (Phosphor Icons, MIT), à la taille du titre */
+.nv-salut{display:inline-block;width:.95em;height:.95em;margin-right:.18em;vertical-align:-.1em;transform-origin:70% 90%}
+@media(prefers-reduced-motion:no-preference){html body .nv-salut{animation:nv-salut 1.6s ease-in-out .4s 2!important}
+html body .nv-salut:hover path{animation:nv-survol 1.6s ease-in-out infinite!important}}
+.nv-salut{overflow:visible}
+.nv-salut path{transform-origin:70% 90%}
+@keyframes nv-survol{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(16deg)}40%,80%{transform:rotate(-10deg)}}
+@keyframes nv-salut{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+@media(max-width:600px){.pro .nv-titre{font-size:8vw!important}}
+
+/* curseur repris de novacorporate.eu */
+.nv-curseur{display:none}
+html.nv-a-curseur,html.nv-a-curseur *{cursor:none!important}
+html.nv-a-curseur .nv-curseur{display:block;position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;mix-blend-mode:difference}
+.nv-point,.nv-anneau{position:absolute;left:0;top:0;border-radius:50%;box-sizing:border-box;will-change:transform}
+.nv-point{width:6px;height:6px;margin:-3px 0 0 -3px;background:#f0efeb}
+.nv-anneau{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid #f0efeb;opacity:.55}
+html body .nv-anneau{transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),margin .35s cubic-bezier(.2,.7,.2,1),opacity .35s!important}
+.nv-curseur.nv-chaud .nv-anneau{width:72px;height:72px;margin:-36px 0 0 -36px;opacity:1}
