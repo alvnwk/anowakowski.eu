@@ -15,4 +15,4 @@ small.ttc{display:block;margin:4px 0 0;font-size:11px;font-weight:400;line-heigh
 .cases small.ttc{display:inline;margin:0 0 0 6px;font-size:10.5px}
 .cases:not(.choix-anims) label span>strong{display:block;font-weight:700}
 .cases small.ttc{font-weight:300}
-html.page::view-transition-old(root),html.page::view-transition-new(root){animation-duration:.32s;animation-timing-function:ease}
+html.page::view-transition-old(root),html.page::view-transition-new(root){animation-duration:.32s;animation-timing-function:ease}.mention{display:block;font-size:.8em;opacity:.7;margin-top:.35em;font-weight:400}
