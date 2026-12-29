@@ -586,3 +586,4 @@ body{-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
 .detail-offres .jusqua{font-size:.78em;font-weight:400;opacity:.7;white-space:nowrap}
 small.ttc{display:block;margin:4px 0 0;font-size:11px;font-weight:400;line-height:1.35;letter-spacing:0;word-spacing:normal;white-space:normal;text-transform:none}
 .bonjour-vue.portes{row-gap:16px!important}
+.cases small.ttc{display:inline;margin:0 0 0 6px;font-size:10.5px}
