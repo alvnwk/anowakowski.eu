@@ -770,3 +770,24 @@ html body main .anims>.retour{padding-top:32px!important;border:0!important}
 html body main .anims>h1{border:0!important;font-weight:700!important}
 html body main .anims>.intro{border-radius:0}
 html body main .anims>.intro{opacity:1!important}
+
+/* accueil : l'en-tête noir occupe tout le premier écran, rien ne dépasse dessous */
+.nv-hero{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--entete));min-height:calc(100svh - var(--entete))}
+
+/* ===== uniformisation ===== */
+:root{--fondu:#0a0a0a 0,#111 calc(100% - 230px),color-mix(in srgb,var(--fond) 4%,#111) calc(100% - 193px),color-mix(in srgb,var(--fond) 13%,#111) calc(100% - 161px),color-mix(in srgb,var(--fond) 28%,#111) calc(100% - 129px),color-mix(in srgb,var(--fond) 48%,#111) calc(100% - 97px),color-mix(in srgb,var(--fond) 68%,#111) calc(100% - 67px),color-mix(in srgb,var(--fond) 85%,#111) calc(100% - 39px),color-mix(in srgb,var(--fond) 96%,#111) calc(100% - 16px),var(--fond) 100%;--fondu-court:#0a0a0a 0,#111 calc(100% - 120px),color-mix(in srgb,var(--fond) 4%,#111) calc(100% - 101px),color-mix(in srgb,var(--fond) 13%,#111) calc(100% - 84px),color-mix(in srgb,var(--fond) 28%,#111) calc(100% - 67px),color-mix(in srgb,var(--fond) 48%,#111) calc(100% - 50px),color-mix(in srgb,var(--fond) 68%,#111) calc(100% - 35px),color-mix(in srgb,var(--fond) 85%,#111) calc(100% - 20px),color-mix(in srgb,var(--fond) 96%,#111) calc(100% - 8px),var(--fond) 100%}
+.nv-hero{min-height:calc(100vh - var(--entete) + 72px)!important;min-height:calc(100svh - var(--entete) + 72px)!important;padding-bottom:220px!important;background:radial-gradient(60% 34% at 30% 22%,rgba(255,255,255,.11),transparent 70%),linear-gradient(180deg,var(--fondu))!important}
+html body :is(.projets .bonjour-vue.arrivee,.portfolio>header,.accroche+.tarifs>div.ecran>header){border-image:linear-gradient(180deg,var(--fondu-court)) fill 0//0 100vw!important}
+html body .services-titre{border-image:linear-gradient(180deg,var(--fondu-court)) fill 0//0 100vw!important}
+html body main .anims>.intro{background:linear-gradient(180deg,var(--fondu-court))!important}
+/* une seule colonne et un seul style de titre pour toutes les rubriques */
+.pro .pro-section.pro-faq,.pro .pro-section.pro-propos{display:block!important}
+.pro .pro-section>.nv-h2{margin:0 0 26px!important;padding:0;text-align:left}
+.pro .pro-faq>div,.pro .pro-propos>div{max-width:none;width:100%;margin:0}
+.pro .pro-propos p{font-size:17px;line-height:1.65;max-width:44em}
+.pro .pro-etapes{margin:0}
+.pro .pro-section.pro-contact{box-sizing:border-box;width:calc(100% - 40px);max-width:920px!important}
+.pro .pro-contact>h2{margin:0 0 22px}
+.pro .pro-pied{box-sizing:border-box;width:100%;max-width:960px;margin:40px auto 0!important;padding:32px 20px 56px!important;background:transparent!important;border:0;border-top:1px solid var(--trait)}
+/* même fond clair sur toutes les pages */
+html body,html body main,html body main>*,html body .accroche+.tarifs,html body .accroche+.tarifs>div.ecran,html body .courte .bonjour-ecran,html body .projets .bonjour-ecran{background-color:var(--fond)!important}
