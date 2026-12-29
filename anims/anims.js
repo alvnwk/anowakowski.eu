@@ -57,3 +57,44 @@
   new MutationObserver(preparer).observe(document.documentElement, {childList:true, subtree:true});
   preparer();
 })();
+
+// Visionneuse des captures de l’offre SaaS
+(() => {
+  document.addEventListener('click', e => {
+    const bouton = e.target.closest('.apercu-saas button');
+    if (!bouton) return;
+    const vues = JSON.parse(bouton.dataset.vues);
+    const d = document.createElement('dialog');
+    d.className = 'visionneuse';
+    d.innerHTML = '<button type="button" class="fermer">×</button><img alt="" draggable="false"><div><button type="button" class="prec">‹</button><p aria-live="polite"></p><button type="button" class="suiv">›</button></div>';
+    const q = s => d.querySelector(s);
+    q('.fermer').setAttribute('aria-label', bouton.dataset.fermer);
+    q('.prec').setAttribute('aria-label', bouton.dataset.precedent);
+    q('.suiv').setAttribute('aria-label', bouton.dataset.suivant);
+    let i = 0, x = null;
+    const voir = n => {
+      i = (n + vues.length) % vues.length;
+      const img = q('img');
+      img.src = vues[i][0]; img.alt = vues[i][1];
+      q('p').textContent = `${vues[i][1]} · ${i + 1} / ${vues.length}`;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) img.animate([{opacity: 0}, {opacity: 1}], 250);
+    };
+    q('.fermer').onclick = () => d.close();
+    q('.prec').onclick = () => voir(i - 1);
+    q('.suiv').onclick = () => voir(i + 1);
+    q('img').onclick = () => voir(i + 1);
+    d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
+    d.addEventListener('keydown', ev => { if (ev.key === 'ArrowLeft') voir(i - 1); if (ev.key === 'ArrowRight') voir(i + 1); });
+    d.addEventListener('pointerdown', ev => { x = ev.clientX; });
+    d.addEventListener('pointerup', ev => {
+      if (x === null) return;
+      const dx = ev.clientX - x; x = null;
+      if (Math.abs(dx) > 50) { voir(i + (dx < 0 ? 1 : -1)); d.addEventListener('click', c => c.stopPropagation(), {capture: true, once: true}); }
+    });
+    d.addEventListener('close', () => { d.remove(); document.documentElement.style.overflow = ''; bouton.focus(); });
+    document.body.append(d);
+    voir(0);
+    document.documentElement.style.overflow = 'hidden';
+    d.showModal();
+  });
+})();
