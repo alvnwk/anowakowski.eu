@@ -24,10 +24,10 @@ html.page::view-transition-old(root),html.page::view-transition-new(root){animat
 .carte-service strong{font-size:20px;line-height:1.3}
 .carte-service span{font-size:15px;line-height:1.6;color:var(--gris)}
 .carte-service em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:600;font-size:14px;color:var(--encre)}
-.carte-service em::after{content:" →"}
 .carte-service:hover,.carte-service:focus-visible{translate:0 -4px;border-color:var(--encre);box-shadow:0 14px 30px color-mix(in srgb,var(--encre) 10%,transparent)}
 @media(prefers-reduced-motion:reduce){.carte-service{transition:none!important}.carte-service:hover{translate:none}}
 @media(max-width:860px){.bonjour-vue.portes.portes{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.carte-service{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;padding:14px}.services-titre.services-titre{font-size:23px;margin-bottom:4px}.carte-service span{font-size:14px;line-height:1.45}.carte-service svg{grid-row:1/span 3;width:22px;height:22px;padding:10px}.carte-service em{padding-top:2px}}
 .bonjour-vue.portes.portes{grid-template-rows:none;align-content:center;place-items:stretch;padding-block:80px 90px}
 @media(max-width:860px){.bonjour-vue.portes.portes{padding:64px 16px 72px}}
 @media(min-width:861px){.bonjour-vue.portes.portes{padding-inline:136px}}
+.vitrine .scene{padding-bottom:10px}.vitrine .legende{width:92%;margin-top:8px}

@@ -91,3 +91,9 @@ dialog.visionneuse[open]{display:flex}
 
 /* aperçus de sites : pas de vue téléphone */
 img[src*="-tel.jpg"],.mobile:has(>img[src*="-tel.jpg"]){display:none!important}
+
+/* boutons en toutes lettres */
+.visionneuse .prec,.visionneuse .suiv{width:auto;padding:0 18px;font-size:14px}
+
+/* retour : la flèche seule */
+body .retour a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;padding:0;font-size:20px;line-height:1}

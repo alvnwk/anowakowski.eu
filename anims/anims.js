@@ -66,11 +66,11 @@
     const vues = JSON.parse(bouton.dataset.vues);
     const d = document.createElement('dialog');
     d.className = 'visionneuse';
-    d.innerHTML = '<button type="button" class="fermer">×</button><img alt="" draggable="false"><div><button type="button" class="prec">‹</button><p aria-live="polite"></p><button type="button" class="suiv">›</button></div>';
+    d.innerHTML = '<button type="button" class="fermer">×</button><img alt="" draggable="false"><div><button type="button" class="prec"></button><p aria-live="polite"></p><button type="button" class="suiv"></button></div>';
     const q = s => d.querySelector(s);
     q('.fermer').setAttribute('aria-label', bouton.dataset.fermer);
-    q('.prec').setAttribute('aria-label', bouton.dataset.precedent);
-    q('.suiv').setAttribute('aria-label', bouton.dataset.suivant);
+    q('.prec').textContent = bouton.dataset.precedent.replace(/ ?image ?/i, '').replace(/^./, c => c.toUpperCase());
+    q('.suiv').textContent = bouton.dataset.suivant.replace(/ ?image ?/i, '').replace(/^./, c => c.toUpperCase());
     let i = 0, x = null;
     const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const doux = 'cubic-bezier(.22,.8,.24,1)';
@@ -115,3 +115,10 @@
     if (!calme) d.animate([{opacity: 0}, {opacity: 1}], {duration: 300, easing: 'ease-out'});
   });
 })();
+
+// la flèche de retour revient à la page d'où l'on vient ; à défaut (arrivée directe), aux tarifs
+document.addEventListener('click', e => {
+  const a = e.target.closest('.retour a');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (window.navigation?.canGoBack || history.state?.idx > 0 || document.referrer.startsWith(location.origin + '/')) { e.preventDefault(); history.back(); }
+});
