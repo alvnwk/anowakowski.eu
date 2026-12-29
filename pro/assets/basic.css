@@ -805,3 +805,15 @@ html body main .anims>.intro{padding-bottom:200px!important}
  html body main .anims>.intro{padding-bottom:160px!important}
 }
 .nv-hero{background:linear-gradient(180deg,var(--fondu))!important}
+
+/* ===== espaces égaux ===== */
+.nv-hero .nv-col{display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+html body .pro .nv-hero .nv-col>*{margin:0!important}
+.nv-hero :is(.nv-titre,.nv-texte,.nv-avis),.pro .pro-section>.nv-h2{text-box:trim-both cap alphabetic}
+.pro .pro-section>.nv-h2{margin-bottom:32px!important}
+@media(max-width:760px){.nv-hero .nv-col{gap:28px}.pro .pro-section>.nv-h2{margin-bottom:28px!important}}
+
+/* lien Nova Corporate dans la présentation */
+.nv-nova{display:inline-block;white-space:nowrap;color:#fff!important;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:4px;transition:text-decoration-color .2s ease}
+.nv-nova:hover,.nv-nova:focus-visible{text-decoration-color:#fff}
+.nv-nova svg{display:inline-block;width:1.05em;height:.75em;margin-right:.35em;vertical-align:baseline}
