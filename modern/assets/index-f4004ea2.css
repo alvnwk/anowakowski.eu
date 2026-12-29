@@ -13,3 +13,5 @@
 .detail-offres .jusqua{font-size:.78em;font-weight:400;opacity:.7;white-space:nowrap}
 small.ttc{display:block;margin:4px 0 0;font-size:11px;font-weight:400;line-height:1.35;letter-spacing:0;word-spacing:normal;white-space:normal;text-transform:none}
 .cases small.ttc{display:inline;margin:0 0 0 6px;font-size:10.5px}
+.cases:not(.choix-anims) label span>strong{display:block;font-weight:700}
+.cases small.ttc{font-weight:300}
