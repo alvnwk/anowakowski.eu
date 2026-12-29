@@ -398,3 +398,6 @@ img[src*="auralys-tel"]{display:none!important}
 .pro .salut{z-index:20}
 .pro .salut-choix{z-index:20;box-sizing:border-box;padding:14px!important;border-radius:10px;background:#111d3b;box-shadow:0 18px 40px rgba(0,0,0,.45);justify-content:center!important}
 .portfolio :has(>img[src*="auralys-tel"]){display:none!important}
+/* « Hello » fait partie du mot : il part avec lui au lieu de rester sous le suivant */
+.pro .pro-salut .salut h1:has(svg)::before{content:none}
+.pro .pro-salut .salut .salut-mot:has(svg)::before{content:"Hello";display:block;font:700 clamp(44px,7cqw,72px)/1 var(--font-sans);letter-spacing:-.045em;color:#fff}
