@@ -73,3 +73,5 @@ a.voir-anims{margin:6px 0 0 8px;padding:5px 10px;font-size:12px;white-space:nowr
 .speciales-page .modules strong{display:inline-block;min-width:92px}
 .speciales-page .modules p{margin:2px 0 0;font-size:13px}
 .speciales-page a.bouton{display:inline-block;padding:11px 18px;border-radius:99px;background:var(--encre,#111);color:var(--fond,#fff);font-weight:600;font-size:14px;text-decoration:none}
+
+.anims.speciales-page .offre-saas p:has(>a.bouton){margin:26px 0 0}
