@@ -609,3 +609,17 @@ small.ttc{display:block;margin:4px 0 0;font-size:11px;font-weight:400;line-heigh
 
 /* tarifs : pas de phrase d’ouverture */
 .accroche>.arrivee:first-child:has(>h1){position:absolute!important;width:1px;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* offres spéciales : survol des boutons */
+@media(prefers-reduced-motion:no-preference){
+ .speciales-page a.bouton,.speciales-page .apercu-saas button,body .speciales-page .retour a{transition:translate .25s ease,box-shadow .25s ease,color .3s ease,border-color .3s ease,background-size .35s ease,background-position .7s ease!important}
+}
+.speciales-page a.bouton{background-image:linear-gradient(110deg,transparent 35%,color-mix(in srgb,var(--fond) 32%,transparent) 50%,transparent 65%);background-size:250% 100%;background-position:150% 0;background-repeat:no-repeat}
+.speciales-page .apercu-saas button,body .speciales-page .retour a{background:linear-gradient(var(--encre),var(--encre)) left/0% 100% no-repeat}
+@media(hover:hover){
+ .speciales-page a.bouton:hover{translate:0 -3px;background-position:-50% 0;box-shadow:0 8px 20px rgba(16,30,62,.22)}
+ .speciales-page .apercu-saas button:hover,body .speciales-page .retour a:hover{background:linear-gradient(var(--encre),var(--encre)) left/100% 100% no-repeat;color:var(--fond);border-color:var(--encre)}
+ .speciales-page .apercu-saas button:hover{translate:0 -3px;box-shadow:0 8px 20px rgba(16,30,62,.16)}
+ body .speciales-page .retour a:hover{translate:-4px 0}
+}
+.speciales-page a.bouton:active,.speciales-page .apercu-saas button:active{translate:0 0;box-shadow:none}
