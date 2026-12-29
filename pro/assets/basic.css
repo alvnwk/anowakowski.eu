@@ -845,3 +845,10 @@ html.nv-a-curseur .nv-curseur{display:block;position:fixed;left:0;top:0;z-index:
 .nv-anneau{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid #f0efeb;opacity:.55}
 html body .nv-anneau{transition:width .35s cubic-bezier(.2,.7,.2,1),height .35s cubic-bezier(.2,.7,.2,1),margin .35s cubic-bezier(.2,.7,.2,1),opacity .35s!important}
 .nv-curseur.nv-chaud .nv-anneau{width:72px;height:72px;margin:-36px 0 0 -36px;opacity:1}
+
+/* phrase cliquable : attire l'œil sur le bouton de design */
+.nv-avis .nv-phrase{display:inline;padding:0;border:0;background:none;font:inherit;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html.nv-regarde:has(.pro) .bouton-style.bouton-style:not([aria-expanded=true]){background:#3f7be8!important;border-color:#3f7be8!important;color:#fff!important}
+@media(prefers-reduced-motion:no-preference){html.nv-regarde:has(.pro) .bouton-style.bouton-style:not([aria-expanded=true]){animation:nv-reagit 1.2s ease-in-out 5!important}}
+html.nv-regarde:has(.pro) .bouton-style.bouton-style[aria-expanded=true]{animation:none!important}
+@keyframes nv-reagit{0%{transform:scale(1) rotate(0);box-shadow:0 0 0 0 rgba(63,123,232,.7)}15%{transform:scale(1.35) rotate(-12deg)}30%{transform:scale(1.35) rotate(12deg)}45%{transform:scale(1.3) rotate(-8deg)}60%{transform:scale(1.15) rotate(4deg)}75%,100%{transform:scale(1) rotate(0);box-shadow:0 0 0 18px rgba(63,123,232,0)}}
