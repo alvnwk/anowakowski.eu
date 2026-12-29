@@ -61,3 +61,89 @@
   root.addEventListener('mouseleave',rest);
   addEventListener('pointercancel',rest);addEventListener('dragstart',rest);addEventListener('pagehide',rest);
 })();
+;/* projets en livres : on choisit un livre, un clic sur sa couverture ouvre la fiche */
+(function(){
+  var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function el(t,c,p){var e=document.createElement(t);if(c)e.className=c;if(p)p.appendChild(e);return e}
+  function fiche(p,d,depuis){
+    var f=el('div','nv-fiche',document.body),boite=el('div','nv-fiche-boite',f);
+    f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');f.setAttribute('aria-label',p.nom);
+    var x=el('button','nv-fiche-fermer',boite);x.type='button';x.textContent='×';x.setAttribute('aria-label',d.fermer);
+    var vue=el('img','nv-fiche-vue',boite);vue.src='/pro/img/portfolio/'+p.id+'.jpg';vue.alt='';
+    var bas=el('div','nv-fiche-bas',boite),logo=el('img','nv-fiche-logo',bas);logo.src=p.logo;logo.alt='';
+    var txt=el('div','nv-fiche-txt',bas);el('h3','',txt).textContent=p.nom;el('p','',txt).textContent=p.texte;
+    var a=el('a','nv-bouton nv-fiche-lien',bas);a.href=p.url;a.target='_blank';a.rel='noreferrer';a.textContent=d.visiter;
+    var avant=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
+    function fermer(){document.documentElement.style.overflow=avant;document.removeEventListener('keydown',touche);removeEventListener('popstate',fermer);f.remove();if(depuis.isConnected)depuis.focus({preventScroll:true})}
+    function touche(e){
+      if(e.key==='Escape')fermer();
+      else if(e.key==='Tab'){var l=[x,a],i=l.indexOf(document.activeElement);e.preventDefault();l[(i+(e.shiftKey?-1:1)+l.length)%l.length].focus()}
+    }
+    x.onclick=fermer;f.onclick=function(e){if(e.target===f)fermer()};
+    document.addEventListener('keydown',touche);addEventListener('popstate',fermer);x.focus({preventScroll:true});
+  }
+  var teintes={nova:['#141414','#f4f2ec'],auralys:['#6b4cc0','#fff'],escld:['#152a4e','#f4efe2'],arche:['#ebe4d4','#101e35'],consilium:['#6e2334','#f6ecdd']};
+  var marques={nova:'nova.svg',auralys:'auralys.png',escld:'escld.svg',arche:'arche.svg',consilium:'escld.svg'};
+  function monter(r){
+    var source=r.getAttribute('data-projets');if(!source||r.nvMonte)return;
+    r.nvMonte=true;r.textContent='';
+    var d=JSON.parse(source),n=d.projets.length,choix=0,livres=[];
+    var etagere=el('div','nv-etagere',r),nom=el('p','nv-livre-nom',r),nomLogo=el('img','',nom),nomTexte=el('span','',nom),rang=el('p','nv-livre-rang',r);
+    var tailles=[[300,62],[282,54],[312,66],[290,56],[298,50]];nomLogo.alt='';
+    nom.setAttribute('aria-live','polite');
+    d.projets.forEach(function(p,i){
+      var b=el('button','nv-livre',etagere),t=teintes[p.id]||['#222','#fff'];
+      b.type='button';b.setAttribute('aria-label',p.nom);b.style.setProperty('--fond-livre',t[0]);b.style.setProperty('--encre-livre',t[1]);
+      var dos=el('span','nv-dos',b);el('span','nv-dos-nom',dos).textContent=p.nom;
+      var marque=el('img','nv-dos-logo',dos);marque.src='/pro/img/livres/'+marques[p.id];marque.alt='';marque.draggable=false;
+      el('span','nv-der',b);el('span','nv-dessus',b);
+      var face=el('span','nv-face',b);el('span','nv-face-nom',face).textContent=p.nom;
+      var logo=el('img','nv-face-logo',face);logo.src='/pro/img/livres/'+marques[p.id];logo.alt='';logo.draggable=false;
+      var tranche=el('span','nv-pages',b);tranche.setAttribute('aria-hidden','true');
+      b.nvProjet=p;livres.push(b);
+    });
+    function poser(){
+      if(!r.isConnected){removeEventListener('scroll',defile);removeEventListener('resize',poser);return}
+      var k=r.clientWidth<600?.66:1,l=Math.round(224*k),air=r.clientWidth<600?12:44,jeu=3;
+      var eps=livres.map(function(b,i){var t=tailles[i%tailles.length],e=Math.round(t[1]*k);b.style.setProperty('--l',l+'px');b.style.setProperty('--h',Math.round(t[0]*k)+'px');b.style.setProperty('--ep',e+'px');return e});
+      var total=eps.reduce(function(a,e,i){return a+(i===choix?l+air*2:e+jeu)},0),x=-total/2;
+      livres.forEach(function(b,i){
+        var ouvert=i===choix,large=ouvert?l+air*2:eps[i]+jeu,c=x+large/2;x+=large;
+        b.classList.toggle('nv-sorti',ouvert);b.setAttribute('aria-pressed',ouvert);
+        b.style.transform='translateX('+c.toFixed(1)+'px) translateZ('+(ouvert?-10:-l/2)+'px) rotateY('+(ouvert?0:90)+'deg)';
+      });
+      nomLogo.src=d.projets[choix].logo;nomTexte.textContent=d.projets[choix].nom;rang.textContent=(choix+1)+' / '+n;
+    }
+    function choisir(i){i=Math.max(0,Math.min(n-1,i));if(i!==choix){choix=i;poser()}}
+    var depart=null,bouge=false,cumul=0;
+    r.addEventListener('pointerdown',function(e){if(e.button)return;depart=e.clientX;bouge=false});
+    r.addEventListener('pointermove',function(e){
+      if(depart===null)return;var dx=e.clientX-depart;
+      if(Math.abs(dx)>45){bouge=true;choisir(choix+(dx<0?1:-1));depart=e.clientX}
+    });
+    function lacher(){depart=null}
+    r.addEventListener('pointerup',lacher);r.addEventListener('pointercancel',lacher);r.addEventListener('pointerleave',lacher);
+    r.addEventListener('wheel',function(e){
+      if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();cumul+=e.deltaX;
+      if(Math.abs(cumul)>60){choisir(choix+(cumul>0?1:-1));cumul=0}
+    },{passive:false});
+    r.addEventListener('keydown',function(e){
+      var sens={ArrowLeft:-1,ArrowRight:1}[e.key];if(!sens)return;e.preventDefault();choisir(choix+sens);livres[choix].focus({preventScroll:true});
+    });
+    r.addEventListener('click',function(e){
+      var b=e.target.closest('.nv-livre');if(bouge){bouge=false;return}if(!b)return;
+      var i=livres.indexOf(b);if(i===choix)fiche(b.nvProjet,d,b);else choisir(i);
+    });
+    var dernier=-1;
+    function defile(){
+      if(!r.isConnected)return poser();
+      var q=r.getBoundingClientRect(),av=(innerHeight*.8-(q.top+q.height/2))/(innerHeight*.6),i=Math.max(0,Math.min(n-1,Math.floor(av*n)));
+      if(i!==dernier){if(dernier>-1)choisir(i);dernier=i}
+    }
+    addEventListener('scroll',defile,{passive:true});addEventListener('resize',poser);
+    poser();defile();
+  }
+  function chercher(){document.querySelectorAll('.nv-ruban').forEach(monter)}
+  new MutationObserver(chercher).observe(document.documentElement,{childList:true,subtree:true});
+  chercher();
+})();
