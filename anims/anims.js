@@ -37,7 +37,7 @@
   }
   const vues = new WeakSet();
   function preparer() {
-    document.querySelectorAll('.anims [data-anim]').forEach(scene => {
+    document.querySelectorAll('.anims [data-anim], .choix-anims [data-anim]').forEach(scene => {
       if (vues.has(scene)) return;
       vues.add(scene);
       if (!calme.matches) jouer(scene, true);
