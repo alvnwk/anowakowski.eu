@@ -253,9 +253,9 @@ button.ici,.visiter,.pastille{font-size:15px!important;padding:10px 18px!importa
 .pro-avis strong{color:#fff;font-weight:700}.pro-avis .sur-telephone{display:none}
 @media(max-width:1023px){.pro-avis .sur-telephone{display:inline}.pro-avis .sur-ordinateur{display:none}}
 /* le bouton de style appelle le regard sur l'accueil */
-:root:has(.pro) .bouton-style:not(:hover,:focus-visible,[aria-expanded=true]){background:var(--lien)!important;border-color:#fff!important;color:var(--fond)!important}
-@media(prefers-reduced-motion:no-preference){:root:has(.pro) .bouton-style:not(:hover,:focus-visible,[aria-expanded=true]){animation:pro-appel 1.8s ease-out infinite!important}}
-@keyframes pro-appel{0%{box-shadow:0 0 0 0 rgba(63,123,232,.75);scale:1}18%{scale:1.14}36%{scale:1}70%{box-shadow:0 0 0 16px rgba(63,123,232,0)}100%{box-shadow:0 0 0 0 rgba(63,123,232,0)}}
+:root:has(.pro) .bouton-style:not(:hover,:focus-visible,[aria-expanded=true]){background:color-mix(in srgb,var(--lien) 8%,var(--fond))!important;border-color:color-mix(in srgb,var(--lien) 45%,var(--fond))!important;color:var(--lien)!important}
+@media(prefers-reduced-motion:no-preference){:root:has(.pro) .bouton-style:not(:hover,:focus-visible,[aria-expanded=true]){animation:pro-appel 4s ease-out infinite!important}}
+@keyframes pro-appel{0%{box-shadow:0 0 0 0 rgba(63,123,232,.3)}45%,100%{box-shadow:0 0 0 7px rgba(63,123,232,0)}}
 .pro-salut{container-type:inline-size;width:100%;--surbleu:#fff;--bleu:var(--marine);color:#fff}
 .pro-salut .salut{width:100%;padding:0;justify-content:center;text-align:center}
 .pro-salut .salut h1{justify-content:center}
@@ -447,7 +447,7 @@ img[src*="auralys-tel"]{display:none!important}
 .pro-fenetre.gauche,.pro-fenetre.droite{width:76%;top:0;opacity:0;transform:none}
 .pro-fenetre.gauche{left:-4%}.pro-fenetre.droite{left:28%;right:auto}
 .pro-tel{display:none!important}
-.pro-onglets{gap:4px 22px;margin-top:24px}
+.pro-onglets{gap:4px 22px;margin-top:36px}
 .pro-onglets button,.pro-onglets button:hover{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 0;color:var(--gris)}
 .pro-onglets button:hover{color:var(--encre)}
 .pro-onglets button[aria-pressed=true]{background:none;color:var(--encre);border-bottom-color:var(--encre)}
@@ -493,8 +493,8 @@ nav[data-menu] .entree-menu[aria-current],nav[data-menu] .entree-menu:hover{back
 @media(min-width:1100px){
  .pro-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;column-gap:56px;align-content:center;align-items:start;justify-items:start;text-align:left;padding:64px var(--fin) 56px var(--bord)}
  .pro-hero>*{grid-column:1}
- .pro-hero>.pro-scene{grid-column:2;grid-row:1/span 5;align-self:center;margin:0;aspect-ratio:100/64}
- .pro-hero>.pro-onglets{grid-column:2;grid-row:6;justify-self:center;margin-top:12px}
+ .pro-hero>.pro-scene{grid-column:2;grid-row:1/span 5;align-self:center;margin:0 0 26px;aspect-ratio:100/64}
+ .pro-hero>.pro-onglets{grid-column:2;grid-row:6;justify-self:center;margin-top:32px}
  .pro-scene .pro-fenetre.centre{width:100%;left:0}
  .pro-scene .pro-fenetre.gauche,.pro-scene .pro-fenetre.droite{width:100%;left:0;right:auto}
  .pro-salut .salut,.pro-salut .salut h1{justify-content:flex-start!important;text-align:left!important}
@@ -589,3 +589,21 @@ small.ttc{display:block;margin:4px 0 0;font-size:11px;font-weight:400;line-heigh
 .cases small.ttc{display:inline;margin:0 0 0 6px;font-size:10.5px}
 .cases:not(.choix-anims) label span>strong{display:block;font-weight:700}
 .cases small.ttc{font-weight:300}
+
+/* page Services : trois cartes */
+.bonjour-vue.portes::before{display:none!important}
+.bonjour-vue.portes{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;align-content:center}
+.services-titre{grid-column:1/-1;margin:0 0 14px;font-size:clamp(28px,3.4vw,42px);line-height:1.15;letter-spacing:-.02em;text-align:center;color:var(--encre)}
+.carte-service{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:30px 26px;background:var(--fond);border:1px solid var(--trait);border-radius:16px;color:var(--encre);text-align:left;text-decoration:none;transition:translate .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.carte-service svg{box-sizing:content-box;width:26px;height:26px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--lien) 10%,var(--fond));color:var(--lien)}
+.carte-service strong{font-size:20px;line-height:1.3}
+.carte-service span{font-size:15px;line-height:1.6;color:var(--gris)}
+.carte-service em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:600;font-size:14px;color:var(--lien)}
+.carte-service em::after{content:" →"}
+.carte-service:hover,.carte-service:focus-visible{translate:0 -4px;border-color:var(--lien);box-shadow:0 14px 30px color-mix(in srgb,var(--encre) 10%,transparent)}
+@media(prefers-reduced-motion:reduce){.carte-service{transition:none!important}.carte-service:hover{translate:none}}
+@media(max-width:860px){.bonjour-vue.portes{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.carte-service{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;padding:14px}.services-titre{font-size:23px;margin-bottom:4px}.carte-service span{font-size:14px;line-height:1.45}.carte-service svg{grid-row:1/span 3;width:22px;height:22px;padding:10px}.carte-service em{padding-top:2px}}
+
+/* portfolio : Nova Corporate moins grand */
+.vitrine:first-child{justify-self:center;width:min(100%,640px)}
+.vitrine:first-child h2{font-size:20px!important}

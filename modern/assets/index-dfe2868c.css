@@ -16,3 +16,18 @@ small.ttc{display:block;margin:4px 0 0;font-size:11px;font-weight:400;line-heigh
 .cases:not(.choix-anims) label span>strong{display:block;font-weight:700}
 .cases small.ttc{font-weight:300}
 html.page::view-transition-old(root),html.page::view-transition-new(root){animation-duration:.32s;animation-timing-function:ease}.mention{display:block;font-size:.8em;opacity:.7;margin-top:.35em;font-weight:400}
+/* page Services (Modern) : trois cartes */
+.bonjour-vue.portes.portes{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;align-content:center}
+.services-titre{grid-column:1/-1;margin:0 0 14px;font-size:clamp(28px,3.4vw,42px);line-height:1.15;letter-spacing:-.02em;text-align:center;color:var(--encre)}
+.carte-service{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:30px 26px;background:var(--fond);border:1px solid color-mix(in srgb,var(--encre) 16%,var(--fond));border-radius:16px;color:var(--encre);text-align:left;text-decoration:none;transition:translate .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.carte-service svg{box-sizing:content-box;width:26px;height:26px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--encre) 10%,var(--fond));color:var(--encre)}
+.carte-service strong{font-size:20px;line-height:1.3}
+.carte-service span{font-size:15px;line-height:1.6;color:var(--gris)}
+.carte-service em{margin-top:auto;padding-top:8px;font-style:normal;font-weight:600;font-size:14px;color:var(--encre)}
+.carte-service em::after{content:" →"}
+.carte-service:hover,.carte-service:focus-visible{translate:0 -4px;border-color:var(--encre);box-shadow:0 14px 30px color-mix(in srgb,var(--encre) 10%,transparent)}
+@media(prefers-reduced-motion:reduce){.carte-service{transition:none!important}.carte-service:hover{translate:none}}
+@media(max-width:860px){.bonjour-vue.portes.portes{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}.carte-service{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:4px;padding:14px}.services-titre.services-titre{font-size:23px;margin-bottom:4px}.carte-service span{font-size:14px;line-height:1.45}.carte-service svg{grid-row:1/span 3;width:22px;height:22px;padding:10px}.carte-service em{padding-top:2px}}
+.bonjour-vue.portes.portes{grid-template-rows:none;align-content:center;place-items:stretch;padding-block:80px 90px}
+@media(max-width:860px){.bonjour-vue.portes.portes{padding:64px 16px 72px}}
+@media(min-width:861px){.bonjour-vue.portes.portes{padding-inline:136px}}

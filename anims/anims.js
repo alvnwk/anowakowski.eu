@@ -72,29 +72,46 @@
     q('.prec').setAttribute('aria-label', bouton.dataset.precedent);
     q('.suiv').setAttribute('aria-label', bouton.dataset.suivant);
     let i = 0, x = null;
-    const voir = n => {
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const doux = 'cubic-bezier(.22,.8,.24,1)';
+    // les images sont chargées d'avance, pour qu'aucune n'apparaisse par à-coups
+    const chargees = vues.map(([src]) => { const im = new Image(); im.src = src; return im.decode().catch(() => {}); });
+    let tour = 0;
+    const voir = async (n, sens = 0) => {
       i = (n + vues.length) % vues.length;
-      const img = q('img');
-      img.src = vues[i][0]; img.alt = vues[i][1];
-      q('p').textContent = `${vues[i][1]} · ${i + 1} / ${vues.length}`;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) img.animate([{opacity: 0}, {opacity: 1}], 250);
+      const k = i, t = ++tour, img = q('img');
+      q('p').textContent = `${vues[k][1]} · ${k + 1} / ${vues.length}`;
+      let sortie;
+      if (!calme && img.getAttribute('src')) {
+        sortie = img.animate([{opacity: 1, translate: '0'}, {opacity: 0, translate: `${-sens * 28}px`}], {duration: 160, easing: 'ease-in', fill: 'forwards'});
+      }
+      else img.style.opacity = 0;
+      await Promise.all([chargees[k], sortie && sortie.finished.catch(() => {})]);
+      if (t !== tour) return;
+      img.src = vues[k][0]; img.alt = vues[k][1];
+      await img.decode().catch(() => {});
+      if (t !== tour) return;
+      img.getAnimations().forEach(a => a.cancel());
+      img.style.opacity = '';
+      if (!calme) img.animate([{opacity: 0, translate: `${sens * 48}px`, scale: sens ? 1 : .94}, {opacity: 1, translate: '0', scale: 1}], {duration: sens ? 420 : 560, easing: doux});
     };
     q('.fermer').onclick = () => d.close();
-    q('.prec').onclick = () => voir(i - 1);
-    q('.suiv').onclick = () => voir(i + 1);
-    q('img').onclick = () => voir(i + 1);
+    q('.prec').onclick = () => voir(i - 1, -1);
+    q('.suiv').onclick = () => voir(i + 1, 1);
+    q('img').onclick = () => voir(i + 1, 1);
     d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
-    d.addEventListener('keydown', ev => { if (ev.key === 'ArrowLeft') voir(i - 1); if (ev.key === 'ArrowRight') voir(i + 1); });
+    d.addEventListener('keydown', ev => { if (ev.key === 'ArrowLeft') voir(i - 1, -1); if (ev.key === 'ArrowRight') voir(i + 1, 1); });
     d.addEventListener('pointerdown', ev => { x = ev.clientX; });
     d.addEventListener('pointerup', ev => {
       if (x === null) return;
       const dx = ev.clientX - x; x = null;
-      if (Math.abs(dx) > 50) { voir(i + (dx < 0 ? 1 : -1)); d.addEventListener('click', c => c.stopPropagation(), {capture: true, once: true}); }
+      if (Math.abs(dx) > 50) { voir(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); d.addEventListener('click', c => c.stopPropagation(), {capture: true, once: true}); }
     });
     d.addEventListener('close', () => { d.remove(); document.documentElement.style.overflow = ''; bouton.focus(); });
     document.body.append(d);
     voir(0);
     document.documentElement.style.overflow = 'hidden';
     d.showModal();
+    if (!calme) d.animate([{opacity: 0}, {opacity: 1}], {duration: 300, easing: 'ease-out'});
   });
 })();
