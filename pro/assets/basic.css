@@ -369,7 +369,6 @@ button.ici,.visiter,.pastille{font-size:15px!important;padding:10px 18px!importa
  div.meta.fixed{left:20px;width:150px;font-size:12px}
 }
 /* rubriques au milieu de la hauteur, le nom reste en haut */
-@media(min-width:1024px){nav[data-menu]>ul{position:absolute;left:0;top:50%;translate:0 -50%;margin:0!important}}
 /* balayage des sites au doigt ou à la souris */
 .pro-scene{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
 .pro-scene:active{cursor:grabbing}
@@ -401,3 +400,166 @@ img[src*="auralys-tel"]{display:none!important}
 /* « Hello » fait partie du mot : il part avec lui au lieu de rester sous le suivant */
 .pro .pro-salut .salut h1:has(svg)::before{content:none}
 .pro .pro-salut .salut .salut-mot:has(svg)::before{content:"Hello";display:block;font:700 clamp(44px,7cqw,72px)/1 var(--font-sans);letter-spacing:-.045em;color:#fff}
+/* menu en barre tout en haut ; seul le défilement reste en bas à gauche */
+@media(min-width:1024px){
+ :root{--lat:0px;--gauche:var(--droite)}
+ .pro{--bord:var(--droite)}
+ nav[data-menu]{width:auto;height:var(--entete);inset:0 auto auto 0;flex-direction:row!important;align-items:stretch;background:transparent;border:0;border-top:3px solid transparent}
+ nav[data-menu]>a{width:auto;height:auto;padding:0 28px 0 24px;border:0;background:transparent}
+ nav[data-menu]>ul{display:flex;width:auto;margin:0!important;align-items:stretch}
+ nav[data-menu]>ul li,nav[data-menu]>ul li:first-child{display:flex;border:0;margin:0!important}
+ nav[data-menu]>span{display:none}
+ nav[data-menu] .entree-menu{width:auto;min-height:0;height:100%;padding:0 16px;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent}
+ nav[data-menu] .entree-menu[aria-current]{border-bottom-color:var(--lien)}
+ div.meta.fixed{left:14px;width:84px}
+}
+@media(min-width:1024px){div.meta.fixed{left:14px;width:88px;box-sizing:border-box;padding:8px 10px;background:var(--fond);border:1px solid var(--trait);border-radius:8px}}
+/* rubriques au milieu de la barre, le nom reste à gauche */
+@media(min-width:1024px){nav[data-menu]>ul{position:fixed;top:0;left:50%;translate:-50%;height:var(--entete)}}
+/* barre de chargement sur toute la largeur, en bas */
+@media(min-width:1024px){
+ div.meta.fixed{left:0;right:0;bottom:0;width:auto;display:flex;align-items:center;gap:16px;height:32px;padding:0 24px;border:0;border-top:1px solid var(--trait);border-radius:0;background:var(--fond);font-size:11px;box-sizing:border-box}
+ div.meta.fixed>span:first-child{width:64px;flex:none}
+ div.meta.fixed>span:last-child{flex:1;margin:0}
+ div.meta.fixed>span:last-child>span:first-child{order:2;width:36px;text-align:right}
+ div.meta.fixed>span:last-child>span:first-child::after{content:"\00a0%"}
+ div.meta.fixed>span:last-child>span:last-child,div.meta.fixed>span:last-child>span:last-child>span{height:4px;border-radius:2px}
+ div.meta.fixed>span:last-child>span:last-child>span{background:var(--lien)}
+ body{padding-bottom:32px}
+}
+/* ---------- version épurée : fond clair, filets fins, ni dégradés ni ombres ---------- */
+.pro-hero{color:var(--encre);background:var(--fond);padding-bottom:72px}
+.pro-hero::before{display:none}
+.pro-hero>*{animation:none!important}
+.pro-salut{--surbleu:var(--encre);--bleu:var(--fond);color:var(--encre)}
+.pro-salut .salut h1:has(svg)::before,.pro-salut .salut-texte,.pro .pro-salut .salut .salut-mot:has(svg)::before{color:var(--encre)}
+.pro .salut-choix{background:var(--fond);border:1px solid var(--trait);box-shadow:none}
+.pro-role{color:var(--gris);letter-spacing:0;font-size:14px}
+.pro-accroche{font-size:clamp(32px,4.2vw,54px);letter-spacing:-.025em}
+.pro-accroche em{background:none;color:inherit}
+.pro-bouton{border-radius:6px}.pro-bouton:hover{translate:none}
+.pro-hero .pro-bouton{background:var(--fond);color:var(--encre);border-color:var(--trait)}
+.pro-hero .pro-bouton.plein{background:var(--encre);color:var(--fond);border-color:var(--encre)}
+.pro-avis{background:none;border:0;color:var(--gris);padding:0}.pro-avis strong{color:var(--encre)}
+.pro-fenetre{border-radius:6px;border-color:var(--trait);box-shadow:none;background:var(--fond)}
+.pro-barre{background:var(--pale);border-bottom:1px solid var(--trait)}.pro-barre i{display:none}
+.pro-fenetre.centre{width:76%;left:12%;top:0}
+.pro-fenetre.gauche,.pro-fenetre.droite{width:76%;top:0;opacity:0;transform:none}
+.pro-fenetre.gauche{left:-4%}.pro-fenetre.droite{left:28%;right:auto}
+.pro-tel{display:none!important}
+.pro-onglets{gap:4px 22px;margin-top:24px}
+.pro-onglets button,.pro-onglets button:hover{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 0;color:var(--gris)}
+.pro-onglets button:hover{color:var(--encre)}
+.pro-onglets button[aria-pressed=true]{background:none;color:var(--encre);border-bottom-color:var(--encre)}
+.pro-chiffres{margin-top:0;border:0;border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);border-radius:0;box-shadow:none}
+.pro-chiffres strong{font-weight:600}
+.pro-section{transition:none!important}.pro-section[data-rv=attente]{opacity:1;translate:none}
+.pro-titre p{display:none}
+.pro-site,.pro-offre,.pro-etapes li,.pro-faq details{border-radius:6px;box-shadow:none}
+.pro-site:hover,.pro-site:focus-visible{translate:none;box-shadow:none;border-color:var(--encre)}
+.pro-site:hover img,.pro-site:focus-visible img{transform:none}
+.pro-apercu b{display:none}
+.pro-offre.phare{background:var(--fond);color:var(--encre);border:2px solid var(--encre);box-shadow:none}
+.pro-offre.phare .rang{color:var(--gris)}.pro-offre.phare ul{border-color:var(--trait)}.pro-offre.phare li::before{border-color:var(--lien)}
+.pro-offre.phare .pro-bouton{background:var(--encre);color:var(--fond);border-color:var(--encre)}
+.pro-etapes li{border:0;border-top:1px solid var(--trait);border-radius:0;padding:20px 0 0;background:none}
+.pro-etapes li::after{display:none}
+.pro-etapes b{display:block;width:auto;height:auto;background:none;color:var(--gris);font-size:13px;margin-bottom:10px}
+.pro-faq details{margin:0;border:0;border-bottom:1px solid var(--trait);border-radius:0;background:none}
+.pro-faq summary,.pro-faq details p{padding-left:0;padding-right:0}
+.pro-contact{color:var(--encre);background:var(--pale);border-radius:6px}
+.pro-contact .pro-bouton{color:var(--encre);border-color:var(--trait);background:var(--fond)}
+.pro-contact .pro-bouton.plein{background:var(--encre);color:var(--fond);border-color:var(--encre)}
+.pro-pied{background:var(--fond);color:var(--gris);border-top:1px solid var(--trait)}
+.pro-pied h2{color:var(--encre)}
+.pro-pied .pro-bouton{background:var(--fond);color:var(--encre);border-color:var(--trait)}
+.projets .arrivee,.portfolio>header{border-image:none;color:var(--encre);padding:12px 0!important}
+.projets .arrivee .bonjour-phrase,.portfolio>header *{color:var(--encre)!important}
+nav[data-menu] .entree-menu[aria-current],nav[data-menu] .entree-menu:hover{background:none}
+.porte,.bonjour-vue.projet,.carte,.carte.claire,.vitrine,.questions,.comparaison table,.tarifs>.commande{box-shadow:none!important}
+@media(max-width:640px){.pro-fenetre.centre{width:100%;left:0}.pro-fenetre.gauche{left:-108%}.pro-fenetre.droite{left:108%}.pro-onglets button{padding:6px}}
+/* ---------- version institutionnelle : bandeau marine, titres à empattements, angles droits */
+:root{--serif:Charter,"Iowan Old Style","Source Serif 4",Georgia,serif}
+.pro h2,.pro h3,.bonjour-phrase,.portfolio>header :is(h1,h2,p),.bonjour-vue :is(h2,h3),nav[data-menu]>a,.pro .salut h1:has(svg)::before,.pro .salut-texte,.pro .salut-mot::before,.pro-chiffres strong{font-family:var(--serif)!important;letter-spacing:-.005em!important}
+.pro-bouton,.pro-fenetre,.pro-site,.pro-offre,.pro-contact,.bouton-flottant,.palette,.menu-rapide,.porte,.bonjour-vue.projet,.carte,.vitrine,.tarifs>.commande,.pro-site div img,input,select,textarea{border-radius:2px!important}
+@media(min-width:1024px){
+ body::before{background:var(--bleu);border:0;border-bottom:3px solid var(--lien)}
+ nav[data-menu],nav[data-menu] :is(a,button),nav[data-menu]~ul.fixed{color:var(--surbleu)!important}
+ nav[data-menu]>a{font-size:18px}
+ nav[data-menu] .entree-menu{text-transform:uppercase;letter-spacing:.09em;font-size:12.5px;font-weight:600;padding:0 18px}
+ nav[data-menu] .entree-menu[aria-current]{border-bottom-color:var(--surbleu)}
+ nav[data-menu] .entree-menu:hover{text-decoration:underline;text-underline-offset:6px}
+}
+@media(min-width:1100px){
+ .pro-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:min-content;column-gap:56px;align-content:center;align-items:start;justify-items:start;text-align:left;padding:64px var(--fin) 56px var(--bord)}
+ .pro-hero>*{grid-column:1}
+ .pro-hero>.pro-scene{grid-column:2;grid-row:1/span 5;align-self:center;margin:0;aspect-ratio:100/64}
+ .pro-hero>.pro-onglets{grid-column:2;grid-row:6;justify-self:center;margin-top:12px}
+ .pro-scene .pro-fenetre.centre{width:100%;left:0}
+ .pro-scene .pro-fenetre.gauche,.pro-scene .pro-fenetre.droite{width:100%;left:0;right:auto}
+ .pro-salut .salut,.pro-salut .salut h1{justify-content:flex-start!important;text-align:left!important}
+ .pro-salut .salut-choix{justify-content:flex-start!important}
+ .pro-hero .pro-actions{justify-content:flex-start}
+ .pro-avis{margin:28px 0 0!important;text-align:left}
+}
+.pro-hero{border-bottom:1px solid var(--trait)}
+.pro-accroche{font-size:clamp(30px,3.4vw,46px);line-height:1.18;font-weight:700}
+.pro-role{text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.pro-bouton{font-size:14px;letter-spacing:.02em}
+.pro-hero .pro-bouton.plein,.pro-contact .pro-bouton.plein,.pro-offre.phare .pro-bouton{background:var(--bleu);color:var(--surbleu);border-color:var(--bleu)}
+.pro-chiffres{border-top:0;margin:0;padding:0 var(--fin) 0 var(--bord);background:var(--pale)}
+.pro-titre{border-top:2px solid var(--encre);padding-top:20px}
+.pro-titre h2{font-size:clamp(26px,2.6vw,34px)}
+.pro-offre{border-top:4px solid var(--trait)}.pro-offre.phare{border:1px solid var(--encre);border-top:4px solid var(--lien)}
+.pro-contact{background:var(--bleu);color:var(--surbleu)}
+.pro-contact .pro-bouton{background:transparent;color:var(--surbleu);border-color:currentColor}
+.pro-contact .pro-bouton.plein{background:var(--surbleu);color:var(--bleu);border-color:var(--surbleu)}
+.pro-pied{background:var(--bleu);color:var(--surbleu);border-top:3px solid var(--lien)}
+.pro-pied h2{color:var(--surbleu)}
+.pro-pied .pro-bouton{background:transparent;color:var(--surbleu);border-color:currentColor}
+.projets .arrivee,.portfolio>header{border-image:conic-gradient(var(--pale) 0 0) fill 0/0/0 100vw;padding:40px 0!important;border-bottom:1px solid var(--trait)}
+@media(max-width:1023px){header.fixed{border-top:0;border-bottom:3px solid var(--lien)}}
+.bonjour-phrase.petite{font-family:var(--font-sans)!important}
+h2.grand-titre{font-family:var(--serif)!important;letter-spacing:-.005em!important}
+.pro-offre h3,.pro-chiffres li:first-child strong{word-spacing:-.2em}
+.pro-onglets{gap:4px 16px}
+:root[data-theme=dark] :is(.pro-hero .pro-bouton.plein,.pro-offre.phare .pro-bouton){background:var(--encre);color:var(--fond);border-color:var(--encre)}
+/* ---------- version moderne épurée : Inter, blanc, peu de traits */
+@font-face{font-family:Inter;font-weight:100 500;font-display:swap;src:url(Inter-Regular.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(Inter-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700 900;font-display:swap;src:url(Inter-Bold.woff2) format("woff2")}
+:root{--font-sans:Inter,ui-sans-serif,system-ui,sans-serif!important;--serif:var(--font-sans)}
+body,body :is(h1,h2,h3,h4,p,a,button,summary,li,span,strong,input,select,textarea,label){font-family:var(--font-sans)!important}
+body{-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
+.pro h2,.bonjour-phrase:not(.petite),h2.grand-titre,.portfolio>header :is(h1,h2){letter-spacing:-.03em!important;font-weight:600!important}
+.pro-bouton,.pro-fenetre,.pro-site,.pro-offre,.pro-contact,.bouton-flottant,.palette,.menu-rapide,.porte,.bonjour-vue.projet,.carte,.vitrine,.tarifs>.commande{border-radius:12px!important}
+.pro-bouton,.bouton-flottant,input,select,textarea{border-radius:8px!important}
+@media(min-width:1024px){
+ body::before{background:var(--fond);border-bottom:1px solid var(--trait)}
+ nav[data-menu],nav[data-menu] :is(a,button),nav[data-menu]~ul.fixed{color:var(--encre)!important}
+ nav[data-menu]>a{font-size:15px;font-weight:600;letter-spacing:-.01em}
+ nav[data-menu] .entree-menu{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;padding:0 16px;border-width:2px 0}
+ nav[data-menu] .entree-menu:not([aria-current]){color:var(--gris)!important}
+ nav[data-menu] .entree-menu:hover{color:var(--encre)!important;text-decoration:none}
+ nav[data-menu] .entree-menu[aria-current]{border-bottom-color:var(--encre);font-weight:600}
+}
+.pro-hero{border:0;padding-top:clamp(64px,11vh,120px);padding-bottom:clamp(64px,11vh,112px)}
+.pro-accroche{font-size:clamp(34px,4.2vw,58px);line-height:1.08;letter-spacing:-.04em!important;font-weight:600!important}
+.pro .pro-salut .salut h1:has(svg)::before,.pro .pro-salut .salut-texte{font-weight:600;letter-spacing:-.03em!important}
+.pro-role{text-transform:none;letter-spacing:0;font-size:14px}
+.pro-chiffres{background:none;border:0;border-top:1px solid var(--trait)}
+.pro-chiffres li{border:0!important;padding:32px 24px 8px 0}
+.pro-chiffres strong{word-spacing:0!important}
+.pro-titre{border:0;padding:0}
+.pro-offre,.pro-offre.phare{border:1px solid var(--trait)}.pro-offre.phare{border:1.5px solid var(--encre)}
+.pro-offre h3{font-weight:600;word-spacing:0!important}
+.pro-contact{background:var(--pale);color:var(--encre)}
+.pro-contact .pro-bouton{color:var(--encre);border-color:var(--trait);background:var(--fond)}
+.pro-contact .pro-bouton.plein{background:var(--encre);color:var(--fond);border-color:var(--encre)}
+.pro-pied{background:var(--fond);color:var(--gris);border-top:1px solid var(--trait)}
+.pro-pied h2{color:var(--encre);font-size:16px}
+.pro-pied .pro-bouton{color:var(--encre);border-color:var(--trait)}
+.projets .arrivee,.portfolio>header{border-image:none;border:0;padding:16px 0!important}
+.bouton-flottant{box-shadow:none}
+@media(max-width:1023px){header.fixed{border-bottom:1px solid var(--trait)}}
+@media(min-width:1100px){.pro-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.pro-accroche{font-size:clamp(32px,3.3vw,52px)}}
