@@ -563,3 +563,13 @@ body{-webkit-font-smoothing:antialiased;font-feature-settings:"cv11"}
 .bouton-flottant{box-shadow:none}
 @media(max-width:1023px){header.fixed{border-bottom:1px solid var(--trait)}}
 @media(min-width:1100px){.pro-hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.pro-accroche{font-size:clamp(32px,3.3vw,52px)}}
+/* « Hello. » sans choix de langue : un simple point */
+.pro .pro-salut .globe,.pro .pro-salut .salut-choix{display:none!important}
+.pro .pro-salut .point-simple{display:block!important}
+/* survol discret des boutons de l'accueil */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .pro .pro-bouton,.pro .pro-onglets button,:root:has(.pro) .bouton-flottant{transition:translate .2s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease!important}
+ .pro .pro-bouton:hover,.pro .pro-onglets button:hover,:root:has(.pro) .bouton-flottant:hover{translate:0 -2px}
+ .pro .pro-bouton:hover,:root:has(.pro) .bouton-flottant:hover{box-shadow:0 6px 16px rgba(16,30,62,.14)}
+ .pro .pro-bouton:active,:root:has(.pro) .bouton-flottant:active{translate:0 0;box-shadow:none}
+}
