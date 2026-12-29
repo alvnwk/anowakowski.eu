@@ -21,7 +21,7 @@
     q('.projets .bonjour-ecran').forEach(function (v) { fil(v, [A, [P]]); });
     q('.courte .bonjour-ecran').forEach(function (v) { fil(v, [A, ['Services']]); });
     q('.portfolio').forEach(function (v) { fil(v, [A, ['Portfolio']]); });
-    q('.accroche').forEach(function (v) { fil(v, [A, ['Services', 3], [T('Tarifs', 'Prices')]]); });
+    q('.accroche').forEach(function (v) { fil(v, [A, ['Services', 2], [T('Tarifs', 'Prices')]]); });
     var R = [T('Présentation', 'About'), T('Centres d’intérêt', 'Interests'), T('Réseaux sociaux', 'Social media'), T('À noter', 'Please note'), T('Navigation', 'Navigation'), T('Informations légales', 'Legal information')];
     q('.bonjour:not(.projets, .courte) .presentation:not(.mentions, .haut, .mentions ~ *)').forEach(function (v, i) { rub(v, R[i] || ''); });
     q('.bonjour:not(.courte) .portes').forEach(function (v) { rub(v, T('Accès rapides', 'Quick access')); });
