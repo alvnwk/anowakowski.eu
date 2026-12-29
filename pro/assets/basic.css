@@ -817,3 +817,11 @@ html body .pro .nv-hero .nv-col>*{margin:0!important}
 .nv-nova{display:inline-block;white-space:nowrap;color:#fff!important;font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:4px;transition:text-decoration-color .2s ease}
 .nv-nova:hover,.nv-nova:focus-visible{text-decoration-color:#fff}
 .nv-nova svg{display:inline-block;width:1.05em;height:.75em;margin-right:.35em;vertical-align:baseline}
+
+/* menu : icônes, nom seulement pour la page en cours */
+html body :is(nav[data-menu] .entree-menu,.entree-tel){display:flex;align-items:center;gap:8px}
+.nv-ico{width:18px;height:18px;flex:none}
+html body :is(.entree-menu,.entree-tel):not([aria-current]) .nv-nom{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html body nav[data-menu] .entree-menu:not([aria-current]){padding:0 13px!important}
+html body .entree-tel{position:relative;gap:18px;min-height:64px}
+.entree-tel .nv-ico{width:36px;height:36px;stroke-width:1.6}
