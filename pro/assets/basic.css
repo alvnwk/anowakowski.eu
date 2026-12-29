@@ -606,3 +606,6 @@ small.ttc{display:block;margin:4px 0 0;font-size:11px;font-weight:400;line-heigh
 /* portfolio : Nova Corporate moins grand */
 .vitrine:first-child{justify-self:center;width:min(100%,640px)}
 .vitrine:first-child h2{font-size:20px!important}
+
+/* tarifs : pas de phrase d’ouverture */
+.accroche>.arrivee:first-child:has(>h1){position:absolute!important;width:1px;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
