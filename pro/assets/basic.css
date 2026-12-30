@@ -1170,3 +1170,11 @@ html body main>.anims>:is(.retour,h1){box-shadow:0 2px 0 #0a0a0a}
 /* visionneuse d'images : elle passe au-dessus du curseur dessiné, on rend donc la souris normale */
 html.nv-a-curseur dialog[open],html.nv-a-curseur dialog[open] *,html.nv-a-curseur dialog[open]::backdrop{cursor:auto!important}
 html.nv-a-curseur dialog[open] :is(button,a,[role=button]),html.nv-a-curseur dialog[open] :is(button,a,[role=button]) *{cursor:pointer!important}
+
+/* ===== bouton de l'offre « Plus équilibrée » : un reflet passe, et il se soulève au survol ===== */
+html body .accroche+.tarifs .cartes .carte.claire button.pastille{position:relative;overflow:hidden;animation:nv-souffle 3.2s ease-in-out infinite!important;transition:translate .25s ease!important}
+html body .accroche+.tarifs .cartes .carte.claire button.pastille::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(14,14,14,.16) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:nv-reflet 3.2s ease-in-out infinite!important;pointer-events:none}
+html body .accroche+.tarifs .cartes .carte.claire button.pastille:is(:hover,:focus-visible){animation:none!important;translate:0 -3px!important}
+@keyframes nv-reflet{0%,35%{background-position:150% 0}75%,100%{background-position:-60% 0}}
+@keyframes nv-souffle{0%,35%,100%{box-shadow:0 0 0 0 rgba(247,246,243,0)}55%{box-shadow:0 0 0 5px rgba(247,246,243,.2)}80%{box-shadow:0 0 0 9px rgba(247,246,243,0)}}
+@media(prefers-reduced-motion:reduce){html body .accroche+.tarifs .cartes .carte.claire button.pastille,html body .accroche+.tarifs .cartes .carte.claire button.pastille::after{animation:none!important;translate:none!important}}
