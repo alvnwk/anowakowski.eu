@@ -1113,3 +1113,57 @@ html body .accroche+.tarifs a.voir-anims{margin-left:6px;padding:6px 13px!import
 html body .accroche+.tarifs a:is(.lien-creations,.voir-anims):hover{background:var(--encre)!important;color:var(--fond)!important;border-color:var(--encre)!important;translate:0 -2px!important}
 html body .accroche+.tarifs a:is(.ici,.lien-creations,.voir-anims):focus-visible{outline:2px solid var(--encre);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html body .accroche+.tarifs a:is(.ici,.lien-creations,.voir-anims){transition:none!important;translate:none!important}}
+
+/* bouton retour en toutes lettres */
+html body main :is(.anims,.speciales-page) .retour a{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;height:auto!important;min-width:104px;min-height:42px;box-sizing:border-box;margin:0;padding:0 24px!important;border-radius:999px!important;border:1.5px solid rgba(255,255,255,.45)!important;font:600 14px/1 var(--font-sans)!important;color:#fff!important;text-decoration:none;background:none!important;translate:none!important;transition:background-color .25s,color .25s,border-color .25s!important}
+html body main :is(.anims,.speciales-page) .retour a:hover{background:#fff!important;border-color:#fff!important;color:#0a0a0a!important}
+html body main :is(.anims,.speciales-page) .retour a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html body main :is(.anims,.speciales-page) .retour a{transition:none!important}}
+
+/* ===== page « Demandes et offres spéciales » repensée ===== */
+/* le bandeau noir reste à l'échelle 1, sinon le zoom le décale et laisse des raccords */
+html body main>.anims>:is(.retour,h1,.intro){zoom:1!important}
+html body main>.anims.speciales-page{max-width:920px}
+html body main>.speciales-page>:is(h1,.intro){text-align:center}
+html body main>.speciales-page>.retour{text-align:left}
+html body main>.speciales-page>h1{font-size:clamp(32px,4.4vw,52px)!important;text-wrap:balance}
+html body main>.speciales-page>.intro{margin-bottom:0!important;padding-bottom:196px!important;font-size:16px}
+html body main>.speciales-page>.offre-saas{position:relative;z-index:1;box-sizing:border-box;width:100%;margin:0 0 16px!important;padding:30px!important;border-radius:22px!important;background:var(--carte)!important;border:0!important;box-shadow:0 18px 44px rgba(10,10,10,.12)}
+html body main>.speciales-page>.offre-saas:first-of-type{margin-top:-136px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:36px;align-items:start}
+html body .speciales-page .offre-saas h2{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+html body .speciales-page .offre-saas p{margin:0;font-size:14.5px;line-height:1.6}
+html body .speciales-page .offre-saas:first-of-type>h2{grid-area:1/1}
+html body .speciales-page .offre-saas>p.prix{grid-area:2/1;margin-top:18px}
+html body .speciales-page .offre-saas>p.prix strong{display:block;font-size:34px;letter-spacing:-.04em;line-height:1.1}
+html body .speciales-page .offre-saas>p.prix small{display:block;margin-top:6px;font-size:10.5px;opacity:.65}
+html body .speciales-page .offre-saas>p.prix+p{grid-area:3/1;margin-top:14px;color:var(--gris)}
+html body .speciales-page .offre-saas>.apercu-saas{grid-area:4/1;margin:18px 0 0}
+html body .speciales-page .offre-saas:first-of-type>p:last-child{grid-area:5/1;align-self:end;margin-top:18px}
+html body .speciales-page .offre-saas>ul.inclus{grid-area:1/2/6/3;align-self:stretch;margin:0;padding:22px 22px 12px;list-style:none;border-radius:16px;background:#0e0e0e;color:#f7f6f3}
+html body .speciales-page .offre-saas>ul.inclus li{position:relative;margin:0 0 10px;padding:0 0 0 26px!important;border:0!important;border-radius:0!important;background:none!important;color:#f7f6f3;font-size:13.5px;line-height:1.5}
+html body .speciales-page .offre-saas>ul.inclus li::before{content:"";position:absolute;left:0;top:.2em;width:14px;height:14px;background:#f7f6f3;-webkit-mask:var(--coche) center/contain no-repeat;mask:var(--coche) center/contain no-repeat}
+html body .speciales-page .offre-saas>h3{grid-area:6/1/7/3;margin:28px 0 12px;font-size:13px;letter-spacing:.02em;text-align:center}
+html body .speciales-page .offre-saas>ul.modules{grid-area:7/1/8/3;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+html body .speciales-page .offre-saas>ul.modules li{display:block;margin:0;padding:16px!important;border:1px solid var(--trait)!important;border-radius:14px!important;background:var(--fond)!important}
+html body .speciales-page ul.modules li strong{display:block;font-size:22px;letter-spacing:-.03em}
+html body .speciales-page ul.modules li span{display:block;margin:6px 0 4px;font-size:14px;font-weight:600}
+html body .speciales-page ul.modules li p{font-size:13px;color:var(--gris)}
+html body .speciales-page .offre-saas>p.detail{grid-area:8/1/9/3;margin-top:18px;text-align:center;font-size:12px;color:var(--gris)}
+/* seconde carte : centrée et compacte */
+html body main>.speciales-page>.offre-saas~.offre-saas{text-align:center;padding:28px 24px!important}
+html body .speciales-page .offre-saas~.offre-saas p{margin-top:10px;color:var(--gris)}
+/* boutons */
+html body .speciales-page :is(a.bouton,.apercu-saas button){display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:12px 22px!important;border-radius:999px!important;font:600 14px/1.3 var(--font-sans)!important;text-align:center;text-decoration:none}
+html body .speciales-page a.bouton{border:1.5px solid var(--encre)!important;background-color:var(--encre)!important;color:var(--fond)!important}
+html body .speciales-page .offre-saas:first-of-type a.bouton{width:100%}
+html body .speciales-page .apercu-saas button{width:100%;border:1.5px solid var(--encre)!important;color:var(--encre)}
+html body .speciales-page .apercu-saas button:hover{color:var(--fond)}
+html body .speciales-page .offre-saas~.offre-saas a.bouton{margin-top:6px}
+@media(max-width:760px){
+  html body main>.speciales-page>.offre-saas{padding:22px 18px!important}
+  html body main>.speciales-page>.offre-saas:first-of-type{display:flex;flex-direction:column;align-items:stretch}
+  html body .speciales-page .offre-saas>ul.inclus{margin-top:18px}
+  html body .speciales-page .offre-saas:first-of-type>p:last-child{order:1}
+}
+/* pas de ligne entre les trois bandes du fond noir */
+html body main>.anims>:is(.retour,h1){box-shadow:0 2px 0 #0a0a0a}
