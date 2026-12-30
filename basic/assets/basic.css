@@ -1515,4 +1515,9 @@ html body main .nvp.nvp-portfolio aside.nv-gros>a:is(:hover,:focus-visible)::bef
 @media(prefers-reduced-motion:reduce){html body main .nvp.nvp-portfolio aside.nv-gros>a,html body main .nvp.nvp-portfolio aside.nv-gros>a::before{transition:none!important}}
 html body main .nvp.nvp-portfolio aside.nv-gros h3{display:flex;align-items:center;gap:.28em}
 html body main .nvp.nvp-portfolio aside.nv-gros h3 svg{width:.9em;height:.9em;flex:none;color:#f1f0ec}
+/* arrivée sur le formulaire après « Choisir cette offre » */
+@keyframes nv-arrive{0%{opacity:.25;translate:0 44px}100%{opacity:1;translate:0 0}}
+html body main .tarifs>section.commande.arrive>*:not(.etiquette){animation:nv-arrive .9s .35s cubic-bezier(.16,1,.3,1) both!important}
+.bouton-son{display:grid;place-items:center;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html body main .tarifs>section.commande.arrive>*{animation:none!important}}
 /* <<< pages */
