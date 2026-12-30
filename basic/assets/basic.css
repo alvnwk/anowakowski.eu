@@ -1384,8 +1384,13 @@ html body main .anims>.retour a{color:var(--encre)!important;border-color:color-
 html body main :is(.nvp-moi .carte,.pro-etapes li,.tarifs .cartes .carte,.anims>ul>li,.offre-saas){--encre:#f1f0ec;--fond:#0e0e0e;--carte:#0e0e0e;--gris:rgba(241,240,236,.72);--trait:rgba(241,240,236,.18);--pale:rgba(241,240,236,.07);--bleu:#f1f0ec;--surbleu:#0e0e0e;--lien:#f1f0ec;background:#0e0e0e!important;color:#f1f0ec!important;border-radius:26px!important}
 :root[data-theme=dark] body main :is(.nvp-moi .carte,.pro-etapes li,.tarifs .cartes .carte,.anims>ul>li,.offre-saas){--fond:#151515;--carte:#151515;--surbleu:#151515;background:#151515!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
 html body main :is(.nvp-moi .carte,.pro-etapes li,.tarifs .cartes .carte,.offre-saas) :is(h2,h3,p,li,b,strong,small,summary,.repere){color:inherit}
-html body main .tarifs .cartes .carte.claire{outline:2px solid var(--secondaire);outline-offset:5px}
-:root[data-theme=dark] body main .tarifs .cartes .carte.claire{outline-color:#f1f0ec}
+/* offre mise en avant : sans contour, surélevée, avec un reflet qui passe */
+html body main .accroche+.tarifs .cartes .carte.claire{position:relative;outline:0;translate:0 -18px;z-index:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 24px -8px rgba(10,10,10,.34),0 44px 80px -18px rgba(10,10,10,.55)!important}
+:root[data-theme=dark] body main .accroche+.tarifs .cartes .carte.claire{box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 30px 60px -16px rgba(0,0,0,.8),0 0 44px rgba(241,240,236,.3),0 0 110px rgba(241,240,236,.14)!important}
+html body main .accroche+.tarifs .cartes .carte.claire::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.17) 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:150% 0;animation:nv-eclat 5s ease-in-out infinite!important}
+@keyframes nv-eclat{0%,45%{background-position:150% 0}85%,100%{background-position:-60% 0}}
+@media(max-width:900px){html body main .accroche+.tarifs .cartes .carte.claire{translate:none;margin-block:14px!important}}
+@media(prefers-reduced-motion:reduce){html body main .accroche+.tarifs .cartes .carte.claire::after{animation:none!important}}
 html body main .anims>ul>li{overflow:hidden}
 html body main .anims>ul>li .scene{--encre:#0e0e0e;--fond:#fff;--carte:#f5f5f5;background:#ececea!important;color:#0e0e0e}
 html body main .offre-saas :is(ul.inclus,ul.modules li){background:#1b1b1b!important;color:#f1f0ec!important;border-color:rgba(255,255,255,.1)!important}

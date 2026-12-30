@@ -129,3 +129,8 @@ html:root[data-style=professionnel] body header.fixed:not(#x#y#z) *,html:root[da
 html:root[data-style=professionnel]{--barre-encre:var(--p-encre)}
 /* exemples d’animations : le texte garde sa propre couleur (sinon noir sur noir) */
 html:root[data-style=professionnel] body .choix-anims [data-anim],html:root[data-style=professionnel] body .choix-anims [data-anim] *{-webkit-text-fill-color:currentColor!important}
+
+/* offre mise en avant : sans contour, surélevée, avec un reflet */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .tarifs .cartes .carte.claire{border-color:transparent!important;box-shadow:0 14px 24px -10px rgba(16,30,62,.4),0 44px 76px -20px rgba(16,30,62,.55),0 0 56px rgba(37,99,235,.45)!important}
+html:root[data-style=professionnel][data-theme=dark] body main#contenu#contenu#contenu .tarifs .cartes .carte.claire{box-shadow:0 34px 66px -18px rgba(0,0,0,.85),0 0 60px rgba(96,140,255,.45)!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .tarifs .cartes .carte.claire::after{background-color:transparent!important;background-image:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.17) 50%,transparent 62%)!important}
