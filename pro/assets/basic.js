@@ -101,14 +101,22 @@
   });
 })();
 ;/* contact : après un clic, le nom et la mise en valeur disparaissent */
-document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('.pro-contact .nv-ic');if(!a||!e.detail)return; // au clavier, on garde l'affichage
-  a.blur();a.parentNode.parentNode.classList.add('nv-apres');
-});
-['pointerover','pointerout'].forEach(function(type){document.addEventListener(type,function(e){
-  var a=e.target.closest&&e.target.closest('.pro-contact .nv-ic');if(!a||a.contains(e.relatedTarget))return;
-  if(e.pointerType==='mouse'||type==='pointerover')a.parentNode.parentNode.classList.remove('nv-apres');
-})});
+(function(){
+  var clic=null; // icône cliquée, tant que la souris ne l'a pas quittée
+  // à la souris, un lien ne prend pas le focus (au clavier, rien ne change)
+  document.addEventListener('mousedown',function(e){
+    if(e.target.closest&&e.target.closest('.pro-contact .nv-ic,a[target="_blank"]'))e.preventDefault();
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.pro-contact .nv-ic');if(!a||!e.detail)return; // au clavier, on garde l'affichage
+    a.blur();clic=a;a.parentNode.parentNode.classList.add('nv-apres');
+  });
+  // seul un vrai mouvement hors de l'icône réaffiche : au retour d'un autre onglet, le survol peut rester figé
+  ['pointermove','pointerdown','keydown'].forEach(function(type){document.addEventListener(type,function(e){
+    if(!clic||(type!=='keydown'&&clic.contains(e.target)))return;
+    clic.parentNode.parentNode.classList.remove('nv-apres');clic=null;
+  })});
+})();
 ;/* projets en livres : un clic sur un livre affiche sa fiche */
 (function(){
   var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
