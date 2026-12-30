@@ -1167,3 +1167,6 @@ html body .speciales-page .offre-saas~.offre-saas a.bouton{margin-top:6px}
 }
 /* pas de ligne entre les trois bandes du fond noir */
 html body main>.anims>:is(.retour,h1){box-shadow:0 2px 0 #0a0a0a}
+/* visionneuse d'images : elle passe au-dessus du curseur dessiné, on rend donc la souris normale */
+html.nv-a-curseur dialog[open],html.nv-a-curseur dialog[open] *,html.nv-a-curseur dialog[open]::backdrop{cursor:auto!important}
+html.nv-a-curseur dialog[open] :is(button,a,[role=button]),html.nv-a-curseur dialog[open] :is(button,a,[role=button]) *{cursor:pointer!important}
