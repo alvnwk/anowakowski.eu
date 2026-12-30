@@ -100,6 +100,15 @@
     basculer(d,ouvrir);
   });
 })();
+;/* contact : après un clic, le nom et la mise en valeur disparaissent */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('.pro-contact .nv-ic');if(!a||!e.detail)return; // au clavier, on garde l'affichage
+  a.blur();a.parentNode.parentNode.classList.add('nv-apres');
+});
+['pointerover','pointerout'].forEach(function(type){document.addEventListener(type,function(e){
+  var a=e.target.closest&&e.target.closest('.pro-contact .nv-ic');if(!a||a.contains(e.relatedTarget))return;
+  if(e.pointerType==='mouse'||type==='pointerover')a.parentNode.parentNode.classList.remove('nv-apres');
+})});
 ;/* projets en livres : un clic sur un livre affiche sa fiche */
 (function(){
   var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;

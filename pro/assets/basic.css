@@ -928,20 +928,24 @@ html body .pro .pro-contact .nv-mail{position:relative;white-space:nowrap}
 .nv-etiquette{position:absolute;left:50%;top:calc(100% + 8px);translate:-50% -4px;opacity:0;font-size:11px;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.65);pointer-events:none}
 .nv-icones{display:inline-flex;align-items:center;gap:2px}
 html body .pro .pro-contact .nv-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:#fff!important}
-html body .pro .pro-contact .nv-ic:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
-.pro-actions:has(.nv-ic-site:is(:hover,:focus-visible)) .nv-e-site{opacity:1;translate:-50% 0}
-.pro-actions:has(.nv-ic-site:is(:hover,:focus-visible)) .nv-mail>.nv-mail-domaine{color:#a78bfa;border-bottom-color:#a78bfa}
-.pro-actions:has(.nv-ic-site:is(:hover,:focus-visible)) .nv-mail>.nv-mail-nom{opacity:.25}
-html body .pro .pro-contact .pro-actions:has(.nv-ic-site:is(:hover,:focus-visible)) .nv-ic:not(.nv-ic-site){opacity:.3}
-.pro-actions:has(.nv-ic-mail:is(:hover,:focus-visible)) .nv-e-mail{opacity:1;translate:-50% 0}
-.pro-actions:has(.nv-ic-mail:is(:hover,:focus-visible)) .nv-mail>.nv-mail-domaine{color:#a78bfa;border-bottom-color:#a78bfa}
-.pro-actions:has(.nv-ic-mail:is(:hover,:focus-visible)) .nv-mail>.nv-mail-nom{color:#a78bfa;border-bottom-color:#a78bfa}
-html body .pro .pro-contact .pro-actions:has(.nv-ic-mail:is(:hover,:focus-visible)) .nv-ic:not(.nv-ic-mail){opacity:.3}
-.pro-actions:has(.nv-ic-insta:is(:hover,:focus-visible)) .nv-e-insta{opacity:1;translate:-50% 0}
-.pro-actions:has(.nv-ic-insta:is(:hover,:focus-visible)) .nv-mail>.nv-mail-domaine{color:#a78bfa;border-bottom-color:#a78bfa}
-.pro-actions:has(.nv-ic-insta:is(:hover,:focus-visible)) .nv-mail>.nv-mail-nom{opacity:.25}
-html body .pro .pro-contact .pro-actions:has(.nv-ic-insta:is(:hover,:focus-visible)) .nv-ic:not(.nv-ic-insta){opacity:.3}
+html body .pro .pro-contact .nv-ic:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pro-actions:not(.nv-apres):has(.nv-ic-site:is(:hover,:focus-visible)) .nv-e-site{opacity:1;translate:-50% 0}
+.pro-actions:not(.nv-apres):has(.nv-ic-site:is(:hover,:focus-visible)) .nv-mail>.nv-mail-domaine{color:#fff;border-bottom-color:#fff}
+.pro-actions:not(.nv-apres):has(.nv-ic-site:is(:hover,:focus-visible)) .nv-mail>.nv-mail-nom{opacity:.25}
+html body .pro .pro-contact .pro-actions:not(.nv-apres):has(.nv-ic-site:is(:hover,:focus-visible)) .nv-ic:not(.nv-ic-site){opacity:.3}
+.pro-actions:not(.nv-apres):has(.nv-ic-mail:is(:hover,:focus-visible)) .nv-e-mail{opacity:1;translate:-50% 0}
+.pro-actions:not(.nv-apres):has(.nv-ic-mail:is(:hover,:focus-visible)) .nv-mail>.nv-mail-domaine{color:#fff;border-bottom-color:#fff}
+.pro-actions:not(.nv-apres):has(.nv-ic-mail:is(:hover,:focus-visible)) .nv-mail>.nv-mail-nom{color:#fff;border-bottom-color:#fff}
+html body .pro .pro-contact .pro-actions:not(.nv-apres):has(.nv-ic-mail:is(:hover,:focus-visible)) .nv-ic:not(.nv-ic-mail){opacity:.3}
+.pro-actions:not(.nv-apres):has(.nv-ic-insta:is(:hover,:focus-visible)) .nv-e-insta{opacity:1;translate:-50% 0}
+.pro-actions:not(.nv-apres):has(.nv-ic-insta:is(:hover,:focus-visible)) .nv-mail>.nv-mail-domaine{color:#fff;border-bottom-color:#fff}
+.pro-actions:not(.nv-apres):has(.nv-ic-insta:is(:hover,:focus-visible)) .nv-mail>.nv-mail-nom{opacity:.25}
+html body .pro .pro-contact .pro-actions:not(.nv-apres):has(.nv-ic-insta:is(:hover,:focus-visible)) .nv-ic:not(.nv-ic-insta){opacity:.3}
 @media(prefers-reduced-motion:no-preference){
   .nv-mail>span,html body .pro .pro-contact .nv-ic,.nv-ic svg{transition:color .35s ease,opacity .35s ease,translate .35s ease,border-color .35s ease!important}
   html body .pro .pro-contact .nv-ic:hover svg{translate:0 -3px}
 }
+/* contact : l'arobase va avec le compte Instagram */
+.pro-actions:not(.nv-apres):has(.nv-ic-site:is(:hover,:focus-visible)) .nv-mail>.nv-mail-at{opacity:.25}
+.pro-actions:not(.nv-apres):has(.nv-ic-mail:is(:hover,:focus-visible)) .nv-mail>.nv-mail-at{color:#fff;border-bottom-color:#fff}
+.pro-actions:not(.nv-apres):has(.nv-ic-insta:is(:hover,:focus-visible)) .nv-mail>.nv-mail-at{color:#fff;border-bottom-color:#fff}
