@@ -1525,4 +1525,37 @@ html:not(.nv-regarde) body .bouton-flottant.bouton-style.bouton-style{animation:
 /* sans le zoom : les boutons restants se resserrent */
 html body .bouton-flottant.bouton-style.bouton-style{top:calc(50% + 5px)}
 @media(width<=1023px){html body .bouton-flottant.bouton-style.bouton-style{top:auto;margin-left:22px}}
+/* bouton son : placé comme les autres boutons flottants */
+html body>.bouton-flottant.bouton-son{position:fixed!important;width:40px;height:40px;margin:0;padding:0;z-index:60;right:24px;left:auto;bottom:auto;top:calc(50% + 55px);translate:none!important}
+@media(width<=1023px){html body>.bouton-flottant.bouton-son{width:34px;height:34px;right:auto;left:calc(50% - 17px);top:auto;bottom:24px;margin-left:66px}}
+/* téléphone : des pages plus aérées */
+@media(width<=700px){
+html body main#contenu#contenu .nvp.nvp{padding-block:80px 88px}
+html body main#contenu#contenu .nvp>header{padding:40px 24px 0}
+html body main#contenu#contenu .nvp>section{margin-top:44px;padding-inline:18px;gap:20px}
+html body main#contenu#contenu .nvp-portfolio>section{grid-template-columns:1fr}
+html body main#contenu#contenu .nvp-portfolio>section>a.poster{padding:28px 26px;grid-column:auto}
+html body main#contenu#contenu .nvp-portfolio a.poster>.marque{margin-block:24px 28px}
+html body main#contenu#contenu .nvp-portfolio a.poster>p{margin-top:12px;line-height:1.7}
+html body main#contenu#contenu .nvp-moi .carte.carte{padding:32px 28px;gap:12px}
+html body main#contenu#contenu .nvp-moi .carte.presentation{padding:40px 28px;gap:24px}
+html body main#contenu#contenu .nv-gros{margin-top:88px;padding-inline:24px}
+html body main#contenu#contenu .nv-gros ul{margin-block:44px 40px;gap:22px}
+html body main#contenu#contenu .nv-gros li{padding:34px 28px}
+html body main#contenu#contenu .pro>.nv-hero{padding:88px 28px 104px}
+html body main#contenu#contenu .pro>.pro-section.pro-section{padding:72px 28px}
+html body main#contenu#contenu .pro .nv-h2{margin-bottom:40px}
+html body main#contenu#contenu .pro .pro-etapes{gap:24px}
+html body main#contenu#contenu .pro .pro-etapes>li{padding:30px 26px}
+html body main#contenu#contenu .pro .pro-contact.pro-contact{margin:72px 24px;padding:56px 30px}
+html body main#contenu#contenu .pro .pro-pied{margin-top:56px;padding:44px 28px 104px}
+html body main#contenu#contenu .pro-pied p{margin-bottom:14px;line-height:1.7}
+html body main#contenu#contenu .tarifs header{padding:40px 8px 48px}
+html body main#contenu#contenu .tarifs>ul.cartes{gap:28px;padding-inline:22px}
+html body main#contenu#contenu .tarifs>p.note{padding-inline:28px;line-height:1.7}
+html body main#contenu#contenu .tarifs>.intro-speciales{margin-top:88px;padding:48px 28px;gap:24px}
+html body main#contenu#contenu .tarifs>.detail-offres{margin-top:72px;padding-inline:26px}
+html body main#contenu#contenu .tarifs>section.commande.commande{padding:44px 26px}
+}
+@media(width<=700px){html body main#contenu#contenu .tarifs.tarifs.tarifs>.ecran>header{padding:52px 12px 56px!important}}
 /* <<< pages */
