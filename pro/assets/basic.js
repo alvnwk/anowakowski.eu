@@ -65,13 +65,12 @@
 (function(){
   function appliquer(v){
     v=Math.max(70,Math.min(150,v));window.nvZoomValeur=v;
-    document.documentElement.style.setProperty('--nv-zoom',v/100);
+    document.documentElement.style.setProperty('--nv-zoom',v*.9/100); // le « 100 % » affiché correspond à 90 % réels
     var e=document.querySelector('.nv-zoom-valeur');if(e)e.textContent=v+' %';
-    try{localStorage.setItem('zoom',v)}catch(x){}
     dispatchEvent(new Event('resize'));
   }
-  window.nvZoom=function(pas){appliquer(pas?(window.nvZoomValeur||100)+pas:100)};
-  var v=100;try{v=+localStorage.getItem('zoom')||100}catch(x){}
+  window.nvZoom=function(pas){appliquer(pas?(window.nvZoomValeur||100)+pas:100);try{localStorage.setItem('zoom-pro',window.nvZoomValeur)}catch(x){}};
+  var v=100;try{v=+localStorage.getItem('zoom-pro')||100}catch(x){}
   appliquer(v);
 })();
 ;/* projets en livres : un clic sur un livre affiche sa fiche */

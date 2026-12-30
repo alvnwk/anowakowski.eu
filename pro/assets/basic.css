@@ -912,7 +912,9 @@ html body .nv-fiche a.nv-fiche-lien{display:inline-flex;align-items:center;min-h
 @keyframes nv-fiche{from{opacity:0;transform:scale(.92) translateY(14px)}}
 
 /* bouton de zoom */
-main>*>*{zoom:var(--nv-zoom,1)}
+main>*>*{zoom:var(--nv-zoom,.9)}
+/* le haut de l'accueil reste à 100 % au réglage par défaut */
+main>*>.nv-hero{zoom:calc(var(--nv-zoom,.9) / .9)}
 html body .menu-rapide.nv-zoom{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:6px}
 html body .nv-zoom button{min-width:40px;height:40px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:20px;cursor:pointer}
 html body .nv-zoom button.nv-zoom-valeur{min-width:66px;font-size:13px;font-weight:600}
