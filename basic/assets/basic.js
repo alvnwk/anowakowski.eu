@@ -204,3 +204,19 @@
   new MutationObserver(chercher).observe(document.documentElement,{childList:true,subtree:true});
   chercher();
 })();
+
+;/* descente en douceur jusqu'au formulaire */
+window.nvGlisse=function(cible){
+  var de=scrollY;cible.scrollIntoView({behavior:'instant'});var a=scrollY;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  scrollTo({top:de,behavior:'instant'});
+  var duree=Math.min(2200,900+Math.abs(a-de)*.35),t0=null,fini=false;
+  var stop=function(){fini=true};
+  ['wheel','touchstart','pointerdown','keydown'].forEach(function(n){addEventListener(n,stop,{once:true,passive:true})});
+  requestAnimationFrame(function pas(t){
+    if(fini)return;if(t0===null)t0=t;
+    var p=Math.min(1,(t-t0)/duree),k=-(Math.cos(Math.PI*p)-1)/2;
+    scrollTo({top:de+(a-de)*k,behavior:'instant'});
+    if(p<1)requestAnimationFrame(pas);
+  });
+};

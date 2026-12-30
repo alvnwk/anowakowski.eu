@@ -1562,4 +1562,7 @@ html body main#contenu#contenu .tarifs>section.commande.commande{padding:44px 26
 html body main#contenu#contenu .nvp-moi .gouts li:hover{background:#f2f1ed!important;border-color:#f2f1ed!important;color:#0e0e0e!important;-webkit-text-fill-color:#0e0e0e!important}
 /* plus d'air entre le numéro et le titre (les accents comme « À » le touchaient) */
 html body main#contenu#contenu .pro .nv-h2.nv-h2::before{margin-bottom:30px}
+/* arrivée plus douce sur le formulaire */
+@keyframes nv-arrive-douce{0%{opacity:.45;translate:0 18px}100%{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){html body main .tarifs>section.commande.commande.arrive>*:not(.etiquette){animation:nv-arrive-douce 1.5s .9s cubic-bezier(.33,0,.2,1) both!important}}
 /* <<< pages */
