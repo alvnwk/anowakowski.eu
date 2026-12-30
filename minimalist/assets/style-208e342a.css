@@ -71,3 +71,13 @@ html:root[data-style=minimalist] body header.fixed:not(#x#y#z) *,html:root[data-
 html:root[data-style=minimalist]{--barre-encre:var(--m-encre)}
 /* exemples d’animations : le texte garde sa propre couleur (sinon noir sur noir) */
 html:root[data-style=minimalist] body .choix-anims [data-anim],html:root[data-style=minimalist] body .choix-anims [data-anim] *{-webkit-text-fill-color:currentColor!important}
+
+/* logo Nova sur fond sombre : une vraie pastille carrée, le chevron bien centré */
+html:root[data-style=minimalist][data-theme=dark] body main#contenu#contenu#contenu .nv-nova svg{width:1.45em!important;height:1.45em!important;padding:.27em!important;box-sizing:border-box!important;border-radius:.34em!important;background:#fff!important;color:#000!important;fill:#000!important;vertical-align:-.36em!important;margin-right:.32em!important}
+/* sur fond sombre : le logo officiel de Nova, carré noir et chevron blanc */
+html:root[data-style=minimalist][data-theme=dark] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg),
+html:root[data-style=minimalist][data-theme=dark] body #root#root>ul.fixed a[href*="novacorporate"] svg{background:#000!important;color:#fff!important;fill:#fff!important}
+html:root[data-style=minimalist][data-theme=dark] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg) path,
+html:root[data-style=minimalist][data-theme=dark] body #root#root>ul.fixed a[href*="novacorporate"] svg path{color:#fff!important;fill:#fff!important}
+html:root[data-style=minimalist][data-theme=dark] body img[src$="logos/nova.svg"]{content:url(/basic/img/logos/nova.svg)!important;background:transparent!important}
+/* « cliquez sur cette phrase » : le bouton des designs se remarque vraiment */
