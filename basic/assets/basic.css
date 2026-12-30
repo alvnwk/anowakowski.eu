@@ -1565,4 +1565,7 @@ html body main#contenu#contenu .pro .nv-h2.nv-h2::before{margin-bottom:30px}
 /* arrivée plus douce sur le formulaire */
 @keyframes nv-arrive-douce{0%{opacity:.45;translate:0 18px}100%{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:no-preference){html body main .tarifs>section.commande.commande.arrive>*:not(.etiquette){animation:nv-arrive-douce 1.5s .9s cubic-bezier(.33,0,.2,1) both!important}}
+
+/* « Myself » se dit « Moi-même » en français */
+html[lang=fr] body .nvp-moi>header h1::before{content:"01\00a0\00a0\00a0Moi-même"}
 /* <<< pages */
