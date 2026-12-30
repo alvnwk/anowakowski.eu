@@ -1272,7 +1272,7 @@ html body .projets .bonjour-vue.projet.projet a.ici:is(:hover,:focus-visible)::a
 /* >>> pages */
 /* ===== page Portfolio ===== */
 html body main>.nvp{padding:var(--entete) 0 56px;background:var(--fond);color:var(--encre)}
-html body main>.nvp>header{zoom:1!important;margin:0;padding:36px max(20px,calc(50% - 450px)) 120px;background:linear-gradient(180deg,#0a0a0a 0,#0a0a0a 48%,#161616 62%,#666665 84%,var(--fond) 100%);color:#fff}
+html body main>.nvp>header{zoom:1!important;margin:0;padding:36px max(20px,calc(50% - 450px)) 120px;background:#0a0a0a;border-radius:0 0 36px 36px;color:#fff}
 html body .nvp>header h1{margin:0;max-width:18em;font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.045em;font-weight:700;color:#fff!important}
 html body .nvp>header h1{margin-inline:auto;text-align:center}
 :root[data-theme=dark] body main>.nvp>header{background:var(--fond)}
@@ -1297,6 +1297,7 @@ html body .nvp .nom img{width:28px;height:28px;border-radius:7px}
 html body .nvp .adresse{font-size:11.5px;opacity:.55}
 html body .nvp-portfolio .btn{margin-top:auto}
 @media(max-width:760px){
+  html body main>.nvp>header{border-radius:0 0 24px 24px}
   html body .nvp>section{padding:0 12px;gap:8px}
   html body .nvp-portfolio>section{grid-template-columns:repeat(2,minmax(0,1fr))}
   html body .nvp-portfolio .carte>:not(.vue){margin-inline:10px}
@@ -1311,4 +1312,37 @@ html body .nvp-portfolio .btn{margin-top:auto}
 @media(width<=1023px){html body .bouton-flottant.bouton-langue{margin-left:-66px}html body .bouton-flottant.jour-nuit{margin-left:-22px}html body .bouton-flottant.menu-bouton{margin-left:22px}html body .bouton-flottant.bouton-style{margin-left:66px}}
 /* le blanc du site, posé ici depuis le retrait de la pipette */
 html:root{--primaire:#ffffff}
+/* ===== page Myself ===== */
+html body .nvp-moi>section{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .nvp .presentation{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px;padding:28px}
+html body .nvp .presentation>img{flex:none;width:132px;height:132px;border-radius:50%;object-fit:cover}
+html body .nvp .presentation h2{font-size:27px}
+html body .nvp .presentation p{font-size:15px;opacity:.82}
+html body .nvp .presentation .texte{display:flex;flex-direction:column;gap:10px;min-width:0}
+html body .nvp .repere{font:600 11px/1 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+html body .nvp .gouts{grid-column:1/-1}
+html body .nvp .gouts ul{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+html body .nvp .gouts li{padding:8px 14px;border:1px solid color-mix(in srgb,var(--encre) 22%,transparent);border-radius:99px;font-size:13.5px;transition:translate .25s,background-color .25s,color .25s!important}
+html body .nvp .gouts li:hover{translate:0 -3px!important;background:var(--encre);color:var(--fond)}
+html body .nvp .suite{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+html body .nvp .suite .btn{margin:0;padding:12px 22px}
+html body .nvp .suite .btn.clair{background:transparent;color:var(--encre)}
+html body .nvp .suite .btn.clair:is(:hover,:focus-visible){background:var(--encre);color:var(--fond)}
+@media(max-width:760px){
+  html body .nvp-moi>section{grid-template-columns:minmax(0,1fr)}
+  html body .nvp .presentation{flex-direction:column;text-align:center;gap:16px;padding:22px}
+  html body .nvp .presentation .texte{align-items:center}
+}
+/* ===== même bandeau arrondi partout ===== */
+html body main .nv-hero{background:radial-gradient(60% 34% at 30% 22%,rgba(255,255,255,.13),transparent 70%),#0a0a0a!important;border-radius:0 0 36px 36px;min-height:0!important;padding-top:72px!important;padding-bottom:88px!important}
+html body .accroche+.tarifs>div.ecran>header{position:relative;isolation:isolate;z-index:0;border-image:none!important;background:none!important}
+html body .accroche+.tarifs>div.ecran>header::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:calc(100vw / var(--nv-zoom,.9));translate:-50% 0;background:#0a0a0a;border-radius:0 0 36px 36px;pointer-events:none}
+html body .accroche+.tarifs>div.ecran>header~*{position:relative;z-index:1}
+html body main .anims>.intro{border-image:none!important;background:#0a0a0a!important;border-radius:0 0 36px 36px;padding-bottom:96px!important;margin-bottom:0!important}
+html body main .anims.anims>.intro.intro+*{position:relative;z-index:1;margin-top:-44px!important}
+html body main .anims.anims>.intro{margin-top:-1px!important;padding-top:1px!important}
+:root[data-theme=dark] body main .nv-hero{background:var(--fond)!important}
+:root[data-theme=dark] body .accroche+.tarifs>div.ecran>header::before{background:var(--fond)}
+:root[data-theme=dark] body main .anims>.intro{background:var(--fond)!important}
+@media(max-width:760px){html body main .nv-hero,html body main .anims>.intro,html body .accroche+.tarifs>div.ecran>header::before{border-radius:0 0 24px 24px}}
 /* <<< pages */
