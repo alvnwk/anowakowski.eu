@@ -1306,4 +1306,9 @@ html body .nvp-portfolio .btn{margin-top:auto}
   html body .nvp .btn{padding:8px 13px;font-size:11.5px}
 }
 @media(prefers-reduced-motion:reduce){html body .nvp *,html body .nvp *::after{animation:none!important;transition:none!important}}
+/* boutons flottants resserrés depuis le retrait de la pipette */
+@media(width>=1024px){html body .bouton-flottant.menu-bouton{top:calc(50% + 5px)}html body .bouton-flottant.bouton-style{top:calc(50% + 55px)}}
+@media(width<=1023px){html body .bouton-flottant.bouton-langue{margin-left:-66px}html body .bouton-flottant.jour-nuit{margin-left:-22px}html body .bouton-flottant.menu-bouton{margin-left:22px}html body .bouton-flottant.bouton-style{margin-left:66px}}
+/* le blanc du site, posé ici depuis le retrait de la pipette */
+html:root{--primaire:#ffffff}
 /* <<< pages */
