@@ -1208,12 +1208,21 @@ html body .accroche+.tarifs #commande .choix-anims label *{text-align:left}
 html body .accroche+.tarifs #commande .choix-anims .scene,html body .accroche+.tarifs #commande .choix-anims .scene *{text-align:center}
 @media(max-width:560px){html body .accroche+.tarifs #commande .cases.choix-anims{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
+/* >>> espaces */
+/* « Votre projet est différent ? » : même marge autour, mêmes écarts entre les éléments */
+html body .accroche+.tarifs>.intro-speciales.intro-speciales{display:flex!important;flex-direction:column;align-items:center;gap:20px;padding:36px 24px!important}
+html body .accroche+.tarifs>.intro-speciales.intro-speciales>*{margin:0!important}
+html body .accroche+.tarifs>.intro-speciales.intro-speciales>h2{line-height:1.1!important;padding:0!important}
+html body .accroche+.tarifs>.intro-speciales.intro-speciales>p{line-height:1.5;padding:0!important}
+html body .accroche+.tarifs>.intro-speciales.intro-speciales{margin-bottom:0!important}
+/* <<< espaces */
+
 /* >>> menu-projets */
 /* menu plein écran sur téléphone : tous les noms sont affichés */
 html body .entree-tel.entree-tel .nv-nom{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important}
 html body .entree-tel.entree-tel:not([aria-current]){opacity:.55}
 /* page Projets : titre court, cartes compactes */
-html body .projets .bonjour-vue.arrivee.arrivee{padding-top:28px!important;padding-bottom:84px!important}
+html body .projets .bonjour-vue.arrivee.arrivee{padding-top:28px!important;padding-bottom:150px!important;border-image:linear-gradient(180deg,#0a0a0a 0,#0a0a0a 55%,#161616 68%,#666665 87%,var(--fond) 100%) fill 0//0 100vw!important}
 html body .projets .bonjour-vue.arrivee .bonjour-phrase.bonjour-phrase{font-size:clamp(26px,3.4vw,40px)!important;max-width:18em}
 html body .projets .bonjour-ecran.bonjour-ecran{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;max-width:840px}
 html body .projets .bonjour-vue.projet.projet{min-width:0;padding-bottom:16px!important;border-radius:16px!important;gap:8px}
@@ -1232,7 +1241,7 @@ html body .projets .bonjour-vue.projet.projet .ici{font-size:12.5px!important;pa
   html body .projets .bonjour-vue.projet.projet:first-of-type>.ici{grid-row:4;margin-top:12px!important}
 }
 @media(min-width:761px){
-  html body .projets .bonjour-ecran.bonjour-ecran{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:960px}
+  html body .projets .bonjour-ecran.bonjour-ecran{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:960px}
   html body .projets .bonjour-vue.projet.projet:first-of-type{grid-template-columns:1.35fr 1fr}
 }
 @media(max-width:760px){
@@ -1245,4 +1254,12 @@ html body .projets .bonjour-vue.projet.projet .ici{font-size:12.5px!important;pa
   html body .projets .bonjour-vue.projet.projet:not(:first-of-type) .bonjour-phrase{font-size:11.5px!important}
   html body .projets .bonjour-vue.projet.projet .ici{font-size:11.5px!important;padding:7px 12px!important}
 }
+html body .projets .bonjour-vue.projet.projet:has(a[href*="consilium.escld.eu"])::before{background-image:url(/basic/img/portfolio/consilium.jpg)}
+/* boutons « Visiter le site » : se soulèvent, contour qui se remplit et reflet au survol */
+html body .projets .bonjour-vue.projet.projet a.ici{position:relative;overflow:hidden;border:1.5px solid var(--encre)!important;background:linear-gradient(var(--carte),var(--carte)) left/0% 100% no-repeat,var(--encre)!important;transition:background-size .4s ease,color .3s ease,translate .25s ease,box-shadow .25s ease!important}
+html body .projets .bonjour-vue.projet.projet a.ici.visiter:is(:hover,:focus-visible){background-size:100% 100%,auto!important;color:var(--encre)!important;translate:0 -3px!important;box-shadow:0 8px 18px rgba(14,14,14,.18)}
+html body .projets .bonjour-vue.projet.projet a.ici.visiter:active{translate:0 0!important;box-shadow:none}
+html body .projets .bonjour-vue.projet.projet a.ici::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(140,160,255,.35),transparent);pointer-events:none}
+html body .projets .bonjour-vue.projet.projet a.ici:is(:hover,:focus-visible)::after{left:130%;transition:left .7s ease!important}
+@media(prefers-reduced-motion:reduce){html body .projets .bonjour-vue.projet.projet a.ici.visiter:is(a,:hover,:focus-visible),html body .projets .bonjour-vue.projet.projet a.ici::after{transition:none!important;translate:none!important}}
 /* <<< menu-projets */
