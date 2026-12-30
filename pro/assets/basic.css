@@ -1184,3 +1184,5 @@ html body .accroche+.tarifs #commande form>button[type=submit]:is(:hover,:focus-
 html body .accroche+.tarifs #commande form>button[type=submit]:active{translate:0 0!important;scale:1;box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){html body .accroche+.tarifs #commande form>button[type=submit]{transition:none!important;translate:none!important;scale:1}}
 html body .accroche+.tarifs .mentions-activite p{margin-inline:auto!important;text-align:center}
+/* mode sombre : la carte reprend le gris de la colonne « Plus équilibrée » du tableau */
+html:root[data-theme=dark] body .accroche+.tarifs .cartes .carte.claire{background:color-mix(in srgb,#f7f6f3 5.5%,var(--carte))!important}
