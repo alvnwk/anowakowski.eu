@@ -1268,3 +1268,79 @@ html body .projets .bonjour-vue.projet.projet a.ici:is(:hover,:focus-visible)::a
 /* fond blanc pur ; les cartes passent en gris très léger pour rester visibles */
 :root:not([data-theme=dark]){--carte:#f5f5f5!important}
 /* <<< fond-blanc */
+
+/* >>> pages */
+/* ===== pages Services et Portfolio ===== */
+html body main>.nvp{padding:var(--entete) 0 56px;background:var(--fond);color:var(--encre)}
+html body main>.nvp>header{zoom:1!important;margin:0;padding:36px max(20px,calc(50% - 450px)) 120px;background:linear-gradient(180deg,#0a0a0a 0,#0a0a0a 48%,#161616 62%,#666665 84%,var(--fond) 100%);color:#fff}
+html body .nvp>header h1{margin:0;max-width:18em;font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.045em;font-weight:700;color:#fff!important}
+html body .nvp>section{max-width:900px;margin:-44px auto 0;padding:0 20px;display:grid;gap:12px;position:relative}
+html body .nvp a{text-decoration:none}
+html body .nvp .carte{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;margin:0;padding:20px;overflow:hidden;background:var(--carte);border:0;border-radius:18px!important;color:var(--encre)}
+html body .nvp h2{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.025em;font-weight:700}
+html body .nvp p{margin:0;font-size:13.5px;line-height:1.5;opacity:.72}
+html body .nvp .btn{display:inline-flex;align-items:center;margin-top:auto;padding:10px 18px;border:1.5px solid var(--encre);border-radius:99px;background:var(--encre);color:var(--fond);font:600 13px/1.3 var(--font-sans);transition:background-color .25s,color .25s,translate .25s,box-shadow .25s!important}
+html body .nvp .btn:is(:hover,:focus-visible){background:transparent;color:var(--encre);translate:0 -3px!important;box-shadow:0 8px 18px rgba(14,14,14,.16)}
+/* services */
+html body .nvp-services>section{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .nvp .site{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:center;padding:28px;background:#0e0e0e;color:#f7f6f3;box-shadow:0 20px 40px rgba(0,0,0,.18)}
+html body .nvp .site h2{font-size:28px}
+html body .nvp .site .texte{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+html body .nvp .site .btn{margin-top:4px;background:#f7f6f3;border-color:#f7f6f3;color:#0e0e0e}
+html body .nvp .site .btn:is(:hover,:focus-visible){background:transparent;color:#f7f6f3}
+html body .nvp .prix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-self:stretch;align-items:stretch}
+html body .nvp .prix a{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:18px 10px;text-align:center;border:1px solid rgba(247,246,243,.18);border-radius:14px;color:#f7f6f3;transition:translate .25s,background-color .25s,color .25s!important}
+html body .nvp .prix a:is(:hover,:focus-visible){translate:0 -4px!important;background:#f7f6f3;color:#0e0e0e}
+html body .nvp .prix b{font-size:24px;letter-spacing:-.03em}
+html body .nvp .prix span{font-size:11.5px;opacity:.75}
+html body .nvp .scene-s{position:relative;align-self:stretch;height:116px;margin:-20px -20px 8px;background:color-mix(in srgb,var(--encre) 5%,var(--carte));overflow:hidden}
+html body .nvp .pile img{position:absolute;left:50%;top:22px;width:62%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.18);translate:-50% 0;transition:translate .4s ease,rotate .4s ease!important}
+html body .nvp .pile img:nth-child(1){rotate:-7deg;translate:-70% 6px}
+html body .nvp .pile img:nth-child(2){rotate:7deg;translate:-30% 6px}
+html body .nvp .carte:hover .pile img:nth-child(1){rotate:-12deg;translate:-88% 4px}
+html body .nvp .carte:hover .pile img:nth-child(2){rotate:12deg;translate:-12% 4px}
+html body .nvp .carte:hover .pile img:nth-child(3){translate:-50% -6px}
+html body .nvp .jeu{display:flex;align-items:center;justify-content:center;gap:18px}
+html body .nvp .jeu i{display:block;width:34px;height:34px;border-radius:10px;background:#546bf0;animation:nvp-rebond 1.6s cubic-bezier(.3,.7,.3,1) infinite!important}
+html body .nvp .jeu b{display:block;padding:8px 14px;border-radius:99px;background:var(--encre);color:var(--fond);font-size:11px;animation:nvp-pouls 2s ease-in-out infinite!important}
+html body .nvp .jeu s{display:block;width:38px;height:22px;border-radius:99px;background:#9aa0ae;position:relative;animation:nvp-fond 2.4s ease infinite!important}
+html body .nvp .jeu s::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;animation:nvp-glisse 2.4s ease infinite!important}
+@keyframes nvp-rebond{0%,100%{translate:0 12px}45%{translate:0 -12px}}
+@keyframes nvp-pouls{0%,100%{scale:1}50%{scale:1.09}}
+@keyframes nvp-glisse{0%,35%{translate:0}55%,90%{translate:16px}}
+@keyframes nvp-fond{0%,35%{background:#9aa0ae}55%,90%{background:#48b75b}}
+html body .nvp .plus{display:flex;align-items:center;justify-content:center}
+html body .nvp .plus i{display:grid;place-items:center;width:64px;height:64px;border:2px dashed color-mix(in srgb,var(--encre) 35%,transparent);border-radius:18px;font:300 30px/1 var(--font-sans);font-style:normal;transition:rotate .4s ease!important}
+html body .nvp .carte:hover .plus i{rotate:90deg}
+/* portfolio */
+html body .nvp-portfolio>section{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body .nvp-portfolio .carte{padding:0 0 18px}
+html body .nvp-portfolio .carte>:not(.vue){margin-inline:16px}
+html body .nvp .vue{position:relative;display:block;align-self:stretch;aspect-ratio:16/10;overflow:hidden;background:var(--pale)}
+html body .nvp .vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .6s ease!important}
+html body .nvp .vue img.tel{inset:auto 10px -6px auto;width:23%;height:auto;aspect-ratio:9/17;border:3px solid #0e0e0e;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.3);translate:0 115%;transition:translate .45s cubic-bezier(.2,.8,.2,1)!important}
+html body .nvp .carte:is(:hover,:focus-within) .vue img:not(.tel){scale:1.05}
+html body .nvp .carte:is(:hover,:focus-within) .vue img.tel{translate:0 0}
+html body .nvp .nom{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:17px}
+html body .nvp .nom img{width:28px;height:28px;border-radius:7px}
+html body .nvp .adresse{font-size:11.5px;opacity:.55}
+html body .nvp-portfolio .btn{margin-top:auto}
+@media(max-width:760px){
+  html body .nvp>section{padding:0 12px;gap:8px}
+  html body .nvp-services>section{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .nvp .site{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px}
+  html body .nvp .prix b{font-size:19px}
+  html body .nvp .prix a{padding:12px 6px}
+  html body .nvp-services .carte:not(.site){padding:14px}
+  html body .nvp-services .scene-s{margin:-14px -14px 6px;height:96px}
+  html body .nvp-services .carte.offres{grid-column:1/-1}
+  html body .nvp .jeu{gap:10px}
+  html body .nvp-portfolio>section{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .nvp-portfolio .carte>:not(.vue){margin-inline:10px}
+  html body .nvp-portfolio p{font-size:11.5px}
+  html body .nvp-portfolio .nom{font-size:14px;gap:7px}
+  html body .nvp-portfolio .nom img{width:22px;height:22px}
+  html body .nvp .btn{padding:8px 13px;font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){html body .nvp *,html body .nvp *::after{animation:none!important;transition:none!important}}
+/* <<< pages */
