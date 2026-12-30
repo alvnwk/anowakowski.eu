@@ -70,7 +70,7 @@
     dispatchEvent(new Event('resize'));
   }
   window.nvZoom=function(pas){appliquer(pas?(window.nvZoomValeur||100)+pas:100);try{localStorage.setItem('zoom-pro',window.nvZoomValeur)}catch(x){}};
-  var v=100;try{v=+localStorage.getItem('zoom-pro')||100}catch(x){}
+  var v=100;
   appliquer(v);
 })();
 ;/* questions : ouverture et fermeture en douceur */
