@@ -1,0 +1,51 @@
+/* Minimalist : mêmes pages que Basic, habillage blanc, texte noir, menu à gauche */
+html:root[data-style=minimalist]{--m-fond:#fff;--m-encre:#111;--m-gris:#666;--m-trait:#d9d9d9}
+html:root[data-style=minimalist][data-theme=dark]{--m-fond:#0b0b0b;--m-encre:#f2f2f2;--m-gris:#9a9a9a;--m-trait:#333}
+html:root[data-style=minimalist],html:root[data-style=minimalist] body{background:var(--m-fond)!important;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important}
+html:root[data-style=minimalist] body *:not(svg *){font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important}
+/* à plat : ni fonds sombres, ni panneaux, ni ombres (les livres et les démonstrations gardent leurs couleurs) */
+html:root[data-style=minimalist] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg,svg *,img){background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--m-encre)!important;-webkit-text-fill-color:var(--m-encre)!important;border-color:var(--m-trait)!important;text-shadow:none!important}
+html:root[data-style=minimalist] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::before,
+html:root[data-style=minimalist] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::after{background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--m-gris)!important;-webkit-text-fill-color:var(--m-gris)!important}
+html:root[data-style=minimalist] body :is(#root,main,#x#y) :is(.nvp p,.nvp .indice,.oeil,.nv-avis,.pro-pied p,.repere,.note){color:var(--m-gris)!important;-webkit-text-fill-color:var(--m-gris)!important}
+/* cartes : un simple filet */
+html:root[data-style=minimalist] body main#contenu#contenu#contenu :is(a.poster,.carte,.pro-etapes li,.nv-gros li,.pro-faq details,.anims>ul>li,.tarifs>section.commande){border:1px solid var(--m-trait)!important;border-radius:14px!important}
+/* boutons pleins : noirs */
+html:root[data-style=minimalist] body main#contenu#contenu#contenu :is(.btn:not(.clair),.pro-bouton.plein,.pro-actions>:first-child,button[type=submit]){background-color:var(--m-encre)!important;border-color:var(--m-encre)!important;color:var(--m-fond)!important;-webkit-text-fill-color:var(--m-fond)!important}
+html:root[data-style=minimalist] body main#contenu#contenu#contenu :is(.btn:not(.clair),.pro-bouton.plein,.pro-actions>:first-child,button[type=submit]) *{color:var(--m-fond)!important;-webkit-text-fill-color:var(--m-fond)!important}
+html:root[data-style=minimalist] body main#contenu#contenu#contenu :is(input,select,textarea){border:1px solid var(--m-trait)!important}
+html:root[data-style=minimalist] body main#contenu#contenu#contenu .pro-etapes li,html:root[data-style=minimalist] body main#contenu#contenu#contenu .nv-gros li{background:transparent!important}
+/* barres et boutons flottants */
+html:root[data-style=minimalist] body header.fixed{background:var(--m-fond)!important}
+html:root[data-style=minimalist] body header.fixed *,html:root[data-style=minimalist] body #root>ul.fixed *,html:root[data-style=minimalist] body nav[data-menu] *{color:var(--m-encre)!important;-webkit-text-fill-color:var(--m-encre)!important}
+html:root[data-style=minimalist] body .bouton-flottant.bouton-flottant{border-radius:50%!important;background:var(--m-fond)!important;border:1px solid var(--m-trait)!important;color:var(--m-encre)!important;box-shadow:none!important}
+html:root[data-style=minimalist] body .meta{background:var(--m-fond)!important;color:var(--m-encre)!important}
+html:root[data-style=minimalist] body .meta *{color:var(--m-encre)!important}
+@media(min-width:1024px){
+html:root[data-style=minimalist] body nav[data-menu]{position:fixed!important;top:0!important;bottom:0!important;left:0!important;width:190px!important;height:auto!important;background:none!important}
+html:root[data-style=minimalist] body nav[data-menu]>a{position:absolute!important;top:32px;left:32px;width:auto!important;height:auto!important}
+html:root[data-style=minimalist] body nav[data-menu] ul{position:absolute!important;top:50%!important;left:32px!important;right:auto!important;transform:translateY(-50%)!important;translate:none!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important}
+html:root[data-style=minimalist] body nav[data-menu] ul li a{display:block!important;background:none!important;padding:4px 0!important;width:auto!important;height:auto!important;border-radius:0!important;font-size:15px!important}
+html:root[data-style=minimalist] body nav[data-menu] ul li a .nv-ico{display:none!important}
+html:root[data-style=minimalist] body nav[data-menu] ul li a .nv-nom{display:inline!important;position:static!important;width:auto!important;max-width:none!important;opacity:1!important;visibility:visible!important;clip:auto!important;clip-path:none!important;font-size:15px!important;margin:0!important}
+html:root[data-style=minimalist] body nav[data-menu] ul li a[aria-current=page] .nv-nom{font-weight:700!important}
+html:root[data-style=minimalist] body main#contenu{padding-inline:150px 100px}
+}
+html:root[data-style=minimalist],html:root[data-style=minimalist] body{background-color:var(--m-fond)!important}
+html:root[data-style=minimalist] body::before{background:var(--m-fond)!important}
+html:root[data-style=minimalist] body main#contenu#contenu#contenu .tarifs.tarifs .cartes li li::before{background-color:var(--m-encre)!important;background-image:none!important}
+html:root[data-style=minimalist] body main#contenu#contenu#contenu a.nv-bouton{background:var(--m-encre)!important;border-color:var(--m-encre)!important;color:var(--m-fond)!important;-webkit-text-fill-color:var(--m-fond)!important}
+html:root[data-style=minimalist] body main#contenu#contenu#contenu .anims>ul>li{background:var(--m-fond)!important}
+html:root[data-style=minimalist] body main#contenu#contenu#contenu .anims>ul>li>:not(.scene),html:root[data-style=minimalist] body main#contenu#contenu#contenu .anims>ul>li>:not(.scene) *{color:var(--m-encre)!important;-webkit-text-fill-color:var(--m-encre)!important}
+@media(min-width:1024px){html:root[data-style=minimalist] body nav[data-menu][data-menu]{padding:0!important}html:root[data-style=minimalist] body nav[data-menu][data-menu]>a{left:32px!important;margin:0!important;padding:0!important}}
+html:root[data-style=minimalist] body main [data-ap=attente]{opacity:0!important}
+/* une seule apparition : celle des blocs, pas celle de la section entière */
+html:root[data-style=minimalist] body main .pro-section[data-rv]{opacity:1!important;transform:none!important;translate:none!important}
+/* le logo Nova reste toujours noir (sur une pastille blanche en mode nuit) */
+html:root[data-style=minimalist] body img[src$="logos/nova.svg"]{content:url(/minimalist/img/logos/nova-noir.svg);background:transparent!important}
+html:root[data-style=minimalist] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg),
+html:root[data-style=minimalist] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg) path,
+html:root[data-style=minimalist] body #root>ul.fixed a[href*="novacorporate"] svg{color:#000!important;fill:#000!important}
+html:root[data-style=minimalist][data-theme=dark] body img[src$="logos/nova.svg"]{background:#fff!important;border-radius:22%}
+html:root[data-style=minimalist][data-theme=dark] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg),
+html:root[data-style=minimalist][data-theme=dark] body #root>ul.fixed a[href*="novacorporate"] svg{background:#fff!important;border-radius:22%;padding:2px;box-sizing:content-box}
