@@ -1186,3 +1186,7 @@ html body .accroche+.tarifs #commande form>button[type=submit]:active{translate:
 html body .accroche+.tarifs .mentions-activite p{margin-inline:auto!important;text-align:center}
 /* mode sombre : la carte reprend le gris de la colonne « Plus équilibrée » du tableau */
 html:root[data-theme=dark] body .accroche+.tarifs .cartes .carte.claire{background:color-mix(in srgb,#f7f6f3 5.5%,var(--carte))!important}
+/* « Préparer l'e-mail » : le texte reste lisible au survol, de jour comme de nuit */
+html body .accroche+.tarifs #commande form>button[type=submit]:is(*,:hover,:focus-visible,:active){background-color:var(--encre)!important;color:var(--fond)!important}
+/* passage jour / nuit en fondu */
+html.fondu::view-transition-old(root),html.fondu::view-transition-new(root){animation-duration:.7s!important;animation-timing-function:ease-in-out!important}
