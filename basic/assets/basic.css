@@ -1513,4 +1513,6 @@ html body main .nvp.nvp-portfolio aside.nv-gros>a::before{content:"";position:ab
 html body main .nvp.nvp-portfolio aside.nv-gros>a:is(:hover,:focus-visible){color:#f1f0ec!important;-webkit-text-fill-color:#f1f0ec!important;transform:translateY(-3px)!important}
 html body main .nvp.nvp-portfolio aside.nv-gros>a:is(:hover,:focus-visible)::before{transform:translateY(0)!important}
 @media(prefers-reduced-motion:reduce){html body main .nvp.nvp-portfolio aside.nv-gros>a,html body main .nvp.nvp-portfolio aside.nv-gros>a::before{transition:none!important}}
+html body main .nvp.nvp-portfolio aside.nv-gros h3{display:flex;align-items:center;gap:.28em}
+html body main .nvp.nvp-portfolio aside.nv-gros h3 svg{width:.9em;height:.9em;flex:none;color:#f1f0ec}
 /* <<< pages */
