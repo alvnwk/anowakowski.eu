@@ -2,9 +2,9 @@
 html:root[data-style=professionnel]{--p-fond:#fff;--p-doux:#f4f7fb;--p-encre:#0f172a;--p-gris:#52607a;--p-trait:#e2e8f0;--p-bleu:#2563eb;--p-ombre:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06)}
 html:root[data-style=professionnel][data-theme=dark]{--p-fond:#0b1120;--p-doux:#111a2e;--p-encre:#e8edf7;--p-gris:#9aa7c0;--p-trait:#22304d;--p-bleu:#3b82f6;--p-ombre:none}
 html:root[data-style=professionnel],html:root[data-style=professionnel] body{background:var(--p-fond)!important}
-html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(:where(#palette,#palette *,#menu-style,#menu-style *,[role=img]),.nv-ruban *,.anims>ul *,.pro-fenetre *,svg,svg *,img){background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--p-encre)!important;-webkit-text-fill-color:var(--p-encre)!important;border-color:var(--p-trait)!important;text-shadow:none!important}
-html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(:where(#palette,#palette *,#menu-style,#menu-style *,[role=img]),.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::before,
-html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(:where(#palette,#palette *,#menu-style,#menu-style *,[role=img]),.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::after{background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
+html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(:where(#palette,#palette *,#menu-style,#menu-style *,[role=img],.choix-anims [data-anim],.choix-anims [data-anim] *),.nv-ruban *,.anims>ul *,.pro-fenetre *,svg,svg *,img){background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--p-encre)!important;-webkit-text-fill-color:var(--p-encre)!important;border-color:var(--p-trait)!important;text-shadow:none!important}
+html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(:where(#palette,#palette *,#menu-style,#menu-style *,[role=img],.choix-anims [data-anim],.choix-anims [data-anim] *),.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::before,
+html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(:where(#palette,#palette *,#menu-style,#menu-style *,[role=img],.choix-anims [data-anim],.choix-anims [data-anim] *),.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::after{background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
 html:root[data-style=professionnel] body :is(#root,main,#x#y) :is(.nvp p,.nvp .indice,.nv-avis,.pro-pied p,.note,.pro-etapes p,.carte p){color:var(--p-gris)!important;-webkit-text-fill-color:var(--p-gris)!important}
 html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(.oeil,.repere,a.poster>.haut,.nv-gros h2,.nv-gros li .haut){color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
 html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(.oeil,.repere,a.poster>.haut,.nv-gros li .haut) *{color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
@@ -108,3 +108,24 @@ html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero :
 html:root[data-style=professionnel][data-theme=dark] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg) path,
 html:root[data-style=professionnel][data-theme=dark] body #root#root>ul.fixed a[href*="novacorporate"] svg path{color:#fff!important;fill:#fff!important}
 html:root[data-style=professionnel][data-theme=dark] body img[src$="logos/nova.svg"]{content:url(/basic/img/logos/nova.svg)!important;background:transparent!important}
+/* « cliquez sur cette phrase » : le bouton des designs se remarque vraiment */
+@keyframes p-appel{0%,100%{scale:1}45%{scale:1.45}65%{scale:1.25}}
+@keyframes p-onde{0%{scale:1;opacity:1}100%{scale:2.6;opacity:0}}
+html:root[data-style=professionnel].nv-regarde body .bouton-flottant.bouton-style.bouton-style:not(#x#y#z){background:var(--p-bleu)!important;border-color:var(--p-bleu)!important;color:#fff!important;overflow:visible!important;animation:p-appel 1s cubic-bezier(.34,1.56,.64,1) infinite!important}
+html:root[data-style=professionnel].nv-regarde body .bouton-style.bouton-style:not(#x#y#z) *{color:#fff!important;stroke:#fff}
+html:root[data-style=professionnel].nv-regarde body .bouton-flottant.bouton-style.bouton-style:not(#x#y#z)::before,
+html:root[data-style=professionnel].nv-regarde body .bouton-flottant.bouton-style.bouton-style:not(#x#y#z)::after{content:""!important;position:absolute!important;inset:-4px!important;width:auto!important;height:auto!important;border:4px solid var(--p-bleu)!important;border-radius:50%!important;pointer-events:none;animation:p-onde 1.2s ease-out infinite!important}
+html:root[data-style=professionnel].nv-regarde body .bouton-flottant.bouton-style.bouton-style:not(#x#y#z)::after{animation-delay:.6s!important;opacity:0}
+@media(prefers-reduced-motion:reduce){
+html:root[data-style=professionnel].nv-regarde body .bouton-flottant.bouton-style.bouton-style:not(#x#y#z){animation:none!important;scale:1.25}
+html:root[data-style=professionnel].nv-regarde body .bouton-flottant.bouton-style.bouton-style:not(#x#y#z)::before,html:root[data-style=professionnel].nv-regarde body .bouton-flottant.bouton-style.bouton-style:not(#x#y#z)::after{animation:none!important;opacity:1}
+}
+/* téléphone : en-tête et menu ouvert ont un fond plein */
+@media(width<=1023px){
+html:root[data-style=professionnel],html:root[data-style=professionnel] body{background-color:var(--p-fond)!important}
+html:root[data-style=professionnel] body header.fixed:not(#x#y#z),html:root[data-style=professionnel] body #menu-mobile:not(#x#y#z){background-color:var(--p-fond)!important}
+html:root[data-style=professionnel] body header.fixed:not(#x#y#z) *,html:root[data-style=professionnel] body #menu-mobile:not(#x#y#z) *{color:var(--p-encre)!important;-webkit-text-fill-color:var(--p-encre)!important}
+}
+html:root[data-style=professionnel]{--barre-encre:var(--p-encre)}
+/* exemples d’animations : le texte garde sa propre couleur (sinon noir sur noir) */
+html:root[data-style=professionnel] body .choix-anims [data-anim],html:root[data-style=professionnel] body .choix-anims [data-anim] *{-webkit-text-fill-color:currentColor!important}

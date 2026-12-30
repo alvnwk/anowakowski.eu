@@ -1568,4 +1568,21 @@ html body main#contenu#contenu .pro .nv-h2.nv-h2::before{margin-bottom:30px}
 
 /* « Myself » se dit « Moi-même » en français */
 html[lang=fr] body .nvp-moi>header h1::before{content:"01\00a0\00a0\00a0Moi-même"}
+
+/* téléphone et tablette : une seconde ligne intégrée à la barre du menu */
+@media(width<=1023px){
+html body header.fixed:not(#x#y#z#w){height:112px!important;padding-bottom:48px!important}
+html body header.fixed:not(#x#y#z#w)::after{content:""!important;position:absolute!important;left:0;right:0;top:63px;bottom:auto;width:auto!important;height:0!important;border-top:1px solid color-mix(in srgb,var(--barre-encre) 16%,transparent)!important;pointer-events:none}
+html body main#contenu:not(#x#y#z#w){margin-top:48px!important}
+html body #menu-mobile:not(#x#y#z#w){top:112px!important}
+html{--barre-encre:#f7f6f3}
+html body .bouton-flottant.bouton-flottant:not(#x#y#z#w){position:fixed!important;top:68px!important;bottom:auto!important;right:auto!important;margin:0!important;z-index:60!important;width:40px!important;height:40px!important;border:0!important;border-radius:50%!important;box-shadow:none!important;transform:none;translate:none!important}
+html body .bouton-flottant.bouton-flottant:not(.bouton-style):not(#x#y#z#w),html:not(.nv-regarde) body .bouton-flottant.bouton-style:not(#x#y#z#w){background:transparent!important;color:var(--barre-encre)!important}
+html:not(.nv-regarde) body .bouton-flottant.bouton-flottant:not(#x#y#z#w) *{color:var(--barre-encre)!important;-webkit-text-fill-color:var(--barre-encre)!important}
+html body .bouton-flottant.bouton-langue:not(#x#y#z#w){left:calc(12.5% - 20px)!important}
+html body .bouton-flottant.jour-nuit:not(#x#y#z#w){left:calc(37.5% - 20px)!important}
+html body .bouton-flottant.bouton-style:not(#x#y#z#w){left:calc(62.5% - 20px)!important}
+html body .bouton-flottant:is(.bouton-son,.pipette):not(#x#y#z#w){left:calc(87.5% - 20px)!important}
+html body :is(#menu-style,#palette):not(#x#y#z#w){position:fixed!important;top:116px!important;bottom:auto!important;left:auto!important;right:12px!important;transform:none!important;translate:none!important;max-height:calc(100dvh - 130px);overflow:auto;z-index:80}
+}
 /* <<< pages */
