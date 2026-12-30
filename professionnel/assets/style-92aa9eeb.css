@@ -2,9 +2,9 @@
 html:root[data-style=professionnel]{--p-fond:#fff;--p-doux:#f4f7fb;--p-encre:#0f172a;--p-gris:#52607a;--p-trait:#e2e8f0;--p-bleu:#2563eb;--p-ombre:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06)}
 html:root[data-style=professionnel][data-theme=dark]{--p-fond:#0b1120;--p-doux:#111a2e;--p-encre:#e8edf7;--p-gris:#9aa7c0;--p-trait:#22304d;--p-bleu:#3b82f6;--p-ombre:none}
 html:root[data-style=professionnel],html:root[data-style=professionnel] body{background:var(--p-fond)!important}
-html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg,svg *,img){background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--p-encre)!important;-webkit-text-fill-color:var(--p-encre)!important;border-color:var(--p-trait)!important;text-shadow:none!important}
-html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::before,
-html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::after{background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
+html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(:where(#palette,#palette *,#menu-style,#menu-style *,[role=img]),.nv-ruban *,.anims>ul *,.pro-fenetre *,svg,svg *,img){background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--p-encre)!important;-webkit-text-fill-color:var(--p-encre)!important;border-color:var(--p-trait)!important;text-shadow:none!important}
+html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(:where(#palette,#palette *,#menu-style,#menu-style *,[role=img]),.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::before,
+html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(:where(#palette,#palette *,#menu-style,#menu-style *,[role=img]),.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::after{background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
 html:root[data-style=professionnel] body :is(#root,main,#x#y) :is(.nvp p,.nvp .indice,.nv-avis,.pro-pied p,.note,.pro-etapes p,.carte p){color:var(--p-gris)!important;-webkit-text-fill-color:var(--p-gris)!important}
 html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(.oeil,.repere,a.poster>.haut,.nv-gros h2,.nv-gros li .haut){color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
 html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(.oeil,.repere,a.poster>.haut,.nv-gros li .haut) *{color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
@@ -88,3 +88,23 @@ html:root[data-style=professionnel] body .bouton-flottant.bouton-flottant:not(#x
 /* menu : pas de trait sous les pages non choisies */
 @media(min-width:1024px){html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a:not([aria-current=page]):not(:hover){border-bottom-color:transparent!important}
 html:root[data-style=professionnel][data-style] body nav[data-menu]:not(#x#y#z) ul li a[aria-current=page]{border-bottom-color:var(--p-bleu)!important}}
+/* menu des designs */
+html:root[data-style=professionnel] body #menu-style#menu-style#menu-style{background:var(--p-fond)!important;border:1px solid var(--p-trait)!important;box-shadow:0 12px 32px rgba(15,23,42,.22)!important;color:var(--p-encre)!important}
+html:root[data-style=professionnel] body #menu-style#menu-style#menu-style :is(a,button,span,p,small,strong){color:var(--p-encre)!important;-webkit-text-fill-color:var(--p-encre)!important}
+html:root[data-style=professionnel] body #menu-style#menu-style#menu-style [aria-current],html:root[data-style=professionnel] body #menu-style#menu-style#menu-style :is(a,button):hover{background:color-mix(in srgb,var(--p-encre) 9%,var(--p-fond))!important}
+/* dégradé entier */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(a.nv-bouton,.btn:not(.clair),.pro-bouton.plein,button[type=submit]){background-size:100% 100%!important;background-position:0 0!important;background-repeat:no-repeat!important;background-origin:border-box!important}
+/* coches du tableau des offres, bien visibles */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .detail-offres td span[role=img]{background-color:var(--p-bleu)!important}
+/* logo Nova sur fond sombre : une vraie pastille carrée, le chevron bien centré */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero :is(svg.nv-nova,.nv-nova svg),
+html:root[data-style=professionnel][data-theme=dark] body main#contenu#contenu#contenu .nv-nova svg{width:1.45em!important;height:1.45em!important;padding:.27em!important;box-sizing:border-box!important;border-radius:.34em!important;background:#fff!important;color:#000!important;fill:#000!important;vertical-align:-.36em!important;margin-right:.32em!important}
+/* sur fond sombre : le logo officiel de Nova, carré noir et chevron blanc */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero .nv-texte.nv-texte{opacity:1!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero :is(svg.nv-nova,.nv-nova svg),
+html:root[data-style=professionnel][data-theme=dark] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg),
+html:root[data-style=professionnel][data-theme=dark] body #root#root>ul.fixed a[href*="novacorporate"] svg{background:#000!important;color:#fff!important;fill:#fff!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero :is(svg.nv-nova,.nv-nova svg) path,
+html:root[data-style=professionnel][data-theme=dark] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg) path,
+html:root[data-style=professionnel][data-theme=dark] body #root#root>ul.fixed a[href*="novacorporate"] svg path{color:#fff!important;fill:#fff!important}
+html:root[data-style=professionnel][data-theme=dark] body img[src$="logos/nova.svg"]{content:url(/basic/img/logos/nova.svg)!important;background:transparent!important}
