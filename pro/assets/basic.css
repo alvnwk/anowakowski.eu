@@ -1190,3 +1190,20 @@ html:root[data-theme=dark] body .accroche+.tarifs .cartes .carte.claire{backgrou
 html body .accroche+.tarifs #commande form>button[type=submit]:is(*,:hover,:focus-visible,:active){background-color:var(--encre)!important;color:var(--fond)!important}
 /* passage jour / nuit en fondu */
 html.fondu::view-transition-old(root),html.fondu::view-transition-new(root){animation-duration:.7s!important;animation-timing-function:ease-in-out!important}
+
+/* ===== formulaire des Tarifs : le choix des options sur deux colonnes, en petit ===== */
+html body .accroche+.tarifs #commande .cases{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+html body .accroche+.tarifs #commande .cases label{gap:7px;padding:7px 9px;border-radius:9px;font-size:11px;line-height:1.3;min-width:0}
+html body .accroche+.tarifs #commande .cases input{width:13px;height:13px;margin-top:1px}
+html body .accroche+.tarifs #commande .cases strong{font-size:12.5px}
+html body .accroche+.tarifs #commande .cases .ttc{display:inline;margin-left:5px;font-size:8.5px}
+html body .accroche+.tarifs #commande .cases a.voir-anims{margin:3px 0 0;padding:2px 8px!important;font-size:10px}
+@media(max-width:560px){html body .accroche+.tarifs #commande .cases .ttc{display:block;margin:0}}
+/* « Choisissez vos animations » : pleine largeur, en colonnes */
+html body .accroche+.tarifs #commande .cases.choix-anims{grid-column:1/-1!important;width:100%;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
+html body .accroche+.tarifs #commande .choix-anims label{padding:6px;text-align:left}
+html body .accroche+.tarifs #commande .choix-anims .scene{height:62px!important;min-height:0!important;overflow:hidden}
+html body .accroche+.tarifs #commande .choix-anims .scene>*{zoom:.7}
+html body .accroche+.tarifs #commande .choix-anims label *{text-align:left}
+html body .accroche+.tarifs #commande .choix-anims .scene,html body .accroche+.tarifs #commande .choix-anims .scene *{text-align:center}
+@media(max-width:560px){html body .accroche+.tarifs #commande .cases.choix-anims{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
