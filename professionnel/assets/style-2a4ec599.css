@@ -1,0 +1,90 @@
+/* Professionnel : esprit entreprise tech (blanc, gris bleuté, un bleu d'accent) */
+html:root[data-style=professionnel]{--p-fond:#fff;--p-doux:#f4f7fb;--p-encre:#0f172a;--p-gris:#52607a;--p-trait:#e2e8f0;--p-bleu:#2563eb;--p-ombre:0 1px 2px rgba(15,23,42,.05),0 8px 24px rgba(15,23,42,.06)}
+html:root[data-style=professionnel][data-theme=dark]{--p-fond:#0b1120;--p-doux:#111a2e;--p-encre:#e8edf7;--p-gris:#9aa7c0;--p-trait:#22304d;--p-bleu:#3b82f6;--p-ombre:none}
+html:root[data-style=professionnel],html:root[data-style=professionnel] body{background:var(--p-fond)!important}
+html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg,svg *,img){background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--p-encre)!important;-webkit-text-fill-color:var(--p-encre)!important;border-color:var(--p-trait)!important;text-shadow:none!important}
+html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::before,
+html:root[data-style=professionnel] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::after{background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
+html:root[data-style=professionnel] body :is(#root,main,#x#y) :is(.nvp p,.nvp .indice,.nv-avis,.pro-pied p,.note,.pro-etapes p,.carte p){color:var(--p-gris)!important;-webkit-text-fill-color:var(--p-gris)!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(.oeil,.repere,a.poster>.haut,.nv-gros h2,.nv-gros li .haut){color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(.oeil,.repere,a.poster>.haut,.nv-gros li .haut) *{color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
+/* bandes grises une section sur deux, cartes blanches */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(.nv-hero,.pro-faq,.pro-contact,.nv-gros,.tarifs>section.commande){background-color:var(--p-doux)!important;border-radius:16px!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(a.poster,.carte,.pro-etapes li,.nv-gros li,.pro-faq details,.anims>ul>li,.tarifs .cartes .carte){background-color:var(--p-fond)!important;border:1px solid var(--p-trait)!important;border-radius:12px!important;box-shadow:var(--p-ombre)!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(a.poster,.tarifs .cartes .carte):hover{border-color:var(--p-bleu)!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .anims>ul>li>:not(.scene),html:root[data-style=professionnel] body main#contenu#contenu#contenu .anims>ul>li>:not(.scene) *{color:var(--p-encre)!important;-webkit-text-fill-color:var(--p-encre)!important}
+/* boutons bleus */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(a.nv-bouton,.btn:not(.clair),.pro-bouton.plein,button[type=submit]){background-color:var(--p-bleu)!important;border-color:var(--p-bleu)!important;border-radius:8px!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(a.nv-bouton,.btn:not(.clair),.pro-bouton.plein,button[type=submit]) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(input,select,textarea){background-color:var(--p-fond)!important;border:1px solid var(--p-trait)!important;border-radius:8px!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .tarifs.tarifs .cartes li li::before{background-color:var(--p-bleu)!important}
+html:root[data-style=professionnel] body main .pro-section[data-rv]{opacity:1!important;transform:none!important;translate:none!important}
+html:root[data-style=professionnel] body main [data-ap=attente]{opacity:0!important}
+/* barre du haut, barre du bas, boutons flottants */
+html:root[data-style=professionnel] body::before{background:var(--p-fond)!important;border-bottom:1px solid var(--p-trait)}
+html:root[data-style=professionnel] body header.fixed{background:var(--p-fond)!important}
+html:root[data-style=professionnel] body header.fixed *,html:root[data-style=professionnel] body #root>ul.fixed *,html:root[data-style=professionnel] body nav[data-menu] *{color:var(--p-encre)!important;-webkit-text-fill-color:var(--p-encre)!important}
+html:root[data-style=professionnel] body .meta{background:var(--p-fond)!important;border-top:1px solid var(--p-trait)}
+html:root[data-style=professionnel] body .meta *{color:var(--p-gris)!important}
+html:root[data-style=professionnel] body .bouton-flottant.bouton-flottant:not(#x#y#z){border-radius:10px!important;background:var(--p-fond)!important;border:1px solid var(--p-trait)!important;color:var(--p-encre)!important;box-shadow:var(--p-ombre)!important}
+@media(min-width:1024px){
+html:root[data-style=professionnel] body nav[data-menu] ul{background:var(--p-doux)!important;border:1px solid var(--p-trait)!important;box-shadow:none!important}
+html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a{width:auto!important;max-width:none!important;padding-inline:18px!important}
+html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a .nv-ico{display:none!important}
+html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a .nv-nom{display:inline!important;position:static!important;width:auto!important;height:auto!important;overflow:visible!important;max-width:none!important;opacity:1!important;visibility:visible!important;clip:auto!important;clip-path:none!important;margin:0!important}
+html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a[aria-current=page]{background:var(--p-bleu)!important}
+html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a[aria-current=page] *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+}
+/* le logo Nova reste toujours noir (sur une pastille blanche en mode nuit) */
+html:root[data-style=professionnel] body img[src$="logos/nova.svg"]{content:url(/minimalist/img/logos/nova-noir.svg);background:transparent!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg),
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg) path,
+html:root[data-style=professionnel] body #root>ul.fixed a[href*="novacorporate"] svg{color:#000!important;fill:#000!important}
+html:root[data-style=professionnel][data-theme=dark] body img[src$="logos/nova.svg"]{background:#fff!important;border-radius:22%}
+html:root[data-style=professionnel][data-theme=dark] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg),
+html:root[data-style=professionnel][data-theme=dark] body #root>ul.fixed a[href*="novacorporate"] svg{background:#fff!important;border-radius:22%;padding:2px;box-sizing:content-box}
+
+/* ---- deuxième dessin : bandeau bleu nuit, boutons arrondis en dégradé, menu souligné ---- */
+html:root[data-style=professionnel]{--p-nuit:#0a1230;--p-degrade:linear-gradient(135deg,#2563eb,#4f46e5)}
+/* accueil centré sur fond bleu nuit quadrillé */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero.nv-hero.nv-hero{background-color:var(--p-nuit)!important;background-image:radial-gradient(60% 55% at 50% 0,rgba(79,70,229,.55),transparent 70%),linear-gradient(rgba(148,163,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,255,.09) 1px,transparent 1px)!important;background-size:auto,44px 44px,44px 44px!important;border-radius:28px!important;margin-inline:16px!important;text-align:center}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero .nv-col{margin-inline:auto!important;display:flex;flex-direction:column;align-items:center;padding-inline:20px}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero :is(.nv-titre,.nv-titre *,.nv-texte,.nv-texte *,.nv-avis,.nv-avis *){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero :is(.nv-texte,.nv-avis){margin-inline:auto!important;opacity:.88}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero .nv-actions{justify-content:center!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero .nv-actions a:not(.nv-bouton){border:1px solid rgba(255,255,255,.3)!important;border-radius:999px!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero .nv-actions a:not(.nv-bouton),html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero .nv-actions a:not(.nv-bouton) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero .nv-photo{border:3px solid #fff!important;box-shadow:0 0 0 8px rgba(255,255,255,.12)!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero svg.nv-nova,html:root[data-style=professionnel] body main#contenu#contenu#contenu .nv-hero .nv-nova svg{background:#fff!important;border-radius:22%;padding:2px;box-sizing:content-box}
+/* titres de section centrés, numéro en pastille bleue */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .pro-section>.nv-h2{text-align:center}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .pro-section>.nv-h2::before{display:table!important;margin-inline:auto!important;background-color:var(--p-bleu)!important;border-color:var(--p-bleu)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* boutons : pilules en dégradé qui se soulèvent */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(a.nv-bouton,.btn:not(.clair),.pro-bouton.plein,button[type=submit]){background-image:var(--p-degrade)!important;border:0!important;border-radius:999px!important;box-shadow:0 10px 24px rgba(37,99,235,.35)!important;transition:transform .2s ease,box-shadow .2s ease}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(a.nv-bouton,.btn:not(.clair),.pro-bouton.plein,button[type=submit]):hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(37,99,235,.45)!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(.btn.clair,.pro-suite a,a.suite){border-radius:999px!important}
+/* cartes : coins larges, filet dégradé, survol qui soulève */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(a.poster,.nv-gros li,.pro-etapes li,.anims>ul>li){border-radius:20px!important;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu :is(a.poster,.nv-gros li):hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(37,99,235,.18)!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .pro-etapes li{border-top:4px solid var(--p-bleu)!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .pro-faq details{border-radius:999px!important;padding-inline:14px}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .pro-faq details[open]{border-radius:20px!important}
+/* offre du milieu : carte bleu nuit */
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .tarifs .cartes .carte{border-radius:24px!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .tarifs .cartes>li:nth-child(2) .carte,html:root[data-style=professionnel] body main#contenu#contenu#contenu .tarifs .cartes>li.carte:nth-child(2){background-color:var(--p-nuit)!important;border-color:var(--p-nuit)!important}
+html:root[data-style=professionnel] body main#contenu#contenu#contenu .tarifs .cartes>li:nth-child(2) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* menu : liens soulignés, sans cadre */
+@media(min-width:1024px){
+html:root[data-style=professionnel] body nav[data-menu] ul{background:transparent!important;border:0!important}
+html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a{border-radius:0!important;background:transparent!important;border-bottom:3px solid transparent!important;font-weight:600}
+html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a:hover{border-bottom-color:var(--p-trait)!important}
+html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a[aria-current=page]{background:transparent!important;border-bottom-color:var(--p-bleu)!important}
+html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a[aria-current=page] *{color:var(--p-bleu)!important;-webkit-text-fill-color:var(--p-bleu)!important}
+}
+/* boutons flottants ronds, bleus au survol */
+html:root[data-style=professionnel] body .bouton-flottant.bouton-flottant:not(#x#y#z){border-radius:50%!important;transition:background-color .2s ease,transform .2s ease}
+html:root[data-style=professionnel] body .bouton-flottant.bouton-flottant:not(#x#y#z):hover{background:var(--p-bleu)!important;border-color:var(--p-bleu)!important;color:#fff!important;transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){html:root[data-style=professionnel] body *{transition:none!important}}
+/* menu : pas de trait sous les pages non choisies */
+@media(min-width:1024px){html:root[data-style=professionnel] body nav[data-menu]:not(#x#y#z) ul li a:not([aria-current=page]):not(:hover){border-bottom-color:transparent!important}
+html:root[data-style=professionnel][data-style] body nav[data-menu]:not(#x#y#z) ul li a[aria-current=page]{border-bottom-color:var(--p-bleu)!important}}

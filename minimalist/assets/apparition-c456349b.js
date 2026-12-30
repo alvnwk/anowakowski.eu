@@ -35,6 +35,7 @@
   function chercher(){
     [].forEach.call(document.querySelectorAll('main :is('+BLOCS+','+CIBLES+')'),function(el){
       if(vus.has(el))return;
+      if(document.documentElement.dataset.mots==='non'&&!el.matches(BLOCS))return;
       // un bloc arrive d'un seul tenant : son texte n'est pas animé à part
       if(!el.matches(BLOCS)&&(el.closest(HORS)||el.closest(BLOCS)||el.querySelector(CIBLES+','+BLOCS)||!el.textContent.trim()))return;
       vus.add(el);el.setAttribute('data-ap','attente');oeil.observe(el);

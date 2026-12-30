@@ -4,9 +4,9 @@ html:root[data-style=minimalist][data-theme=dark]{--m-fond:#0b0b0b;--m-encre:#f2
 html:root[data-style=minimalist],html:root[data-style=minimalist] body{background:var(--m-fond)!important;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important}
 html:root[data-style=minimalist] body *:not(svg *){font-family:"Helvetica Neue",Helvetica,Arial,sans-serif!important}
 /* à plat : ni fonds sombres, ni panneaux, ni ombres (les livres et les démonstrations gardent leurs couleurs) */
-html:root[data-style=minimalist] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg,svg *,img){background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--m-encre)!important;-webkit-text-fill-color:var(--m-encre)!important;border-color:var(--m-trait)!important;text-shadow:none!important}
-html:root[data-style=minimalist] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::before,
-html:root[data-style=minimalist] body :is(#root,main,#x#y) :not(.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::after{background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--m-gris)!important;-webkit-text-fill-color:var(--m-gris)!important}
+html:root[data-style=minimalist] body :is(#root,main,#x#y) :not(#palette *,.nv-ruban *,.anims>ul *,.pro-fenetre *,svg,svg *,img){background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--m-encre)!important;-webkit-text-fill-color:var(--m-encre)!important;border-color:var(--m-trait)!important;text-shadow:none!important}
+html:root[data-style=minimalist] body :is(#root,main,#x#y) :not(#palette *,.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::before,
+html:root[data-style=minimalist] body :is(#root,main,#x#y) :not(#palette *,.nv-ruban *,.anims>ul *,.pro-fenetre *,svg *)::after{background-color:transparent!important;background-image:none!important;box-shadow:none!important;color:var(--m-gris)!important;-webkit-text-fill-color:var(--m-gris)!important}
 html:root[data-style=minimalist] body :is(#root,main,#x#y) :is(.nvp p,.nvp .indice,.oeil,.nv-avis,.pro-pied p,.repere,.note){color:var(--m-gris)!important;-webkit-text-fill-color:var(--m-gris)!important}
 /* cartes : un simple filet */
 html:root[data-style=minimalist] body main#contenu#contenu#contenu :is(a.poster,.carte,.pro-etapes li,.nv-gros li,.pro-faq details,.anims>ul>li,.tarifs>section.commande){border:1px solid var(--m-trait)!important;border-radius:14px!important}
@@ -49,3 +49,10 @@ html:root[data-style=minimalist] body #root>ul.fixed a[href*="novacorporate"] sv
 html:root[data-style=minimalist][data-theme=dark] body img[src$="logos/nova.svg"]{background:#fff!important;border-radius:22%}
 html:root[data-style=minimalist][data-theme=dark] body main#contenu#contenu#contenu :is(.nv-gros h3>svg,.nv-gros .signe svg,.nv-nova svg),
 html:root[data-style=minimalist][data-theme=dark] body #root>ul.fixed a[href*="novacorporate"] svg{background:#fff!important;border-radius:22%;padding:2px;box-sizing:content-box}
+/* bouton « changer de couleur » : les deux couleurs choisies pilotent l'habillage ; pas de musique ici */
+html:root[data-style=minimalist]{--primaire:#ffffff;--secondaire:#111111;--m-fond:var(--primaire);--m-encre:var(--secondaire);--m-gris:color-mix(in srgb,var(--m-encre) 64%,var(--m-fond));--m-trait:color-mix(in srgb,var(--m-encre) 15%,var(--m-fond))}
+html:root[data-style=minimalist][data-theme=dark]{--m-fond:var(--secondaire);--m-encre:var(--primaire)}
+html:root[data-style=minimalist] body .bouton-flottant.pipette.pipette.pipette:not(#x#y){display:grid;place-items:center;cursor:pointer;position:fixed!important;width:40px;height:40px;margin:0;padding:0;z-index:60;right:24px;left:auto;bottom:auto;top:calc(50% + 55px);translate:none!important}
+@media(width<=1023px){html:root[data-style=minimalist] body .bouton-flottant.pipette.pipette.pipette:not(#x#y){width:34px;height:34px;right:auto;left:calc(50% - 17px);top:auto;bottom:24px;margin-left:66px}}
+html:root[data-style=minimalist] body #palette{position:fixed!important;z-index:70;right:76px!important;left:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;translate:none!important;max-height:80vh;overflow:auto;background:var(--m-fond)!important;color:var(--m-encre)!important;border:1px solid var(--m-trait)}
+@media(width<=1023px){html:root[data-style=minimalist] body #palette{right:12px!important;top:auto!important;bottom:74px!important;transform:none!important}}
