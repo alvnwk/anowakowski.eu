@@ -125,7 +125,7 @@
     var f=el('div','nv-fiche',document.body),boite=el('div','nv-fiche-boite',f);
     f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');f.setAttribute('aria-label',p.nom);
     var x=el('button','nv-fiche-fermer',boite);x.type='button';x.textContent='×';x.setAttribute('aria-label',d.fermer);
-    var vue=el('img','nv-fiche-vue',boite);vue.src='/pro/img/portfolio/'+p.id+'.jpg';vue.alt='';
+    var vue=el('img','nv-fiche-vue',boite);vue.src='/basic/img/portfolio/'+p.id+'.jpg';vue.alt='';
     var bas=el('div','nv-fiche-bas',boite),logo=el('img','nv-fiche-logo',bas);logo.src=p.logo;logo.alt='';
     var txt=el('div','nv-fiche-txt',bas);el('h3','',txt).textContent=p.nom;el('p','',txt).textContent=p.texte;
     var a=el('a','nv-bouton nv-fiche-lien',bas);a.href=p.url;a.target='_blank';a.rel='noreferrer';a.textContent=d.visiter;
@@ -151,10 +151,10 @@
       var b=el('button','nv-livre',etagere),t=teintes[p.id]||['#222','#fff'];
       b.type='button';b.setAttribute('aria-label',p.nom);b.style.setProperty('--fond-livre',t[0]);b.style.setProperty('--encre-livre',t[1]);
       var dos=el('span','nv-dos',b);el('span','nv-dos-nom',dos).textContent=p.nom;
-      var marque=el('img','nv-dos-logo',dos);marque.src='/pro/img/livres/'+marques[p.id];marque.alt='';marque.draggable=false;
+      var marque=el('img','nv-dos-logo',dos);marque.src='/basic/img/livres/'+marques[p.id];marque.alt='';marque.draggable=false;
       el('span','nv-der',b);el('span','nv-dessus',b);
       var face=el('span','nv-face',b);el('span','nv-face-nom',face).textContent=p.nom;
-      var logo=el('img','nv-face-logo',face);logo.src='/pro/img/livres/'+marques[p.id];logo.alt='';logo.draggable=false;
+      var logo=el('img','nv-face-logo',face);logo.src='/basic/img/livres/'+marques[p.id];logo.alt='';logo.draggable=false;
       var tranche=el('span','nv-pages',b);tranche.setAttribute('aria-hidden','true');
       b.nvProjet=p;livres.push(b);
     });
@@ -196,7 +196,7 @@
     poser();
     // la 3D n'est chargée qu'à l'approche des projets ; sans elle, les livres restent en CSS
     if('IntersectionObserver' in window){
-      var guet=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){guet.disconnect();import('/pro/assets/livres3d.js?v=cd64d7ba').then(function(m){m.default(r)}).catch(function(){})}},{rootMargin:'500px'});
+      var guet=new IntersectionObserver(function(l){if(l.some(function(x){return x.isIntersecting})){guet.disconnect();import('/basic/assets/livres3d.js?v=cd64d7ba').then(function(m){m.default(r)}).catch(function(){})}},{rootMargin:'500px'});
       guet.observe(r);
     }
   }

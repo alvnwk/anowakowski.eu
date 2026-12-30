@@ -709,11 +709,11 @@ html body .projets .bonjour-vue.projet{grid-column:auto!important;grid-row:auto!
 .projets .bonjour-vue.projet .projet-nom{margin-top:18px!important;font-size:28px!important;letter-spacing:-.035em!important}
 .projets .bonjour-vue.projet .ici{margin-top:auto!important;padding:11px 20px;border-radius:99px!important;border:0!important;background:var(--encre)!important;color:var(--fond)!important;font-size:14px;font-weight:600;text-decoration:none}
 .projets .bonjour-vue.projet:first-of-type{grid-column:1/-1!important}
-.projets .bonjour-vue.projet:has(.projet-nom img[src*="nova"])::before{background-image:url(/pro/img/portfolio/nova.jpg)}
-.projets .bonjour-vue.projet:has(.projet-nom img[src*="auralys"])::before{background-image:url(/pro/img/portfolio/auralys.jpg)}
-.projets .bonjour-vue.projet:has(.projet-nom img[src*="arche"])::before{background-image:url(/pro/img/portfolio/arche.jpg)}
-.projets .bonjour-vue.projet:has(.projet-nom img[src*="escld"])::before{background-image:url(/pro/img/portfolio/escld.jpg)}
-.projets .bonjour-vue.projet:has(.projet-nom img[src*="steeve"])::before{background-image:url(/pro/img/portfolio/steevebenoit.jpg)}
+.projets .bonjour-vue.projet:has(.projet-nom img[src*="nova"])::before{background-image:url(/basic/img/portfolio/nova.jpg)}
+.projets .bonjour-vue.projet:has(.projet-nom img[src*="auralys"])::before{background-image:url(/basic/img/portfolio/auralys.jpg)}
+.projets .bonjour-vue.projet:has(.projet-nom img[src*="arche"])::before{background-image:url(/basic/img/portfolio/arche.jpg)}
+.projets .bonjour-vue.projet:has(.projet-nom img[src*="escld"])::before{background-image:url(/basic/img/portfolio/escld.jpg)}
+.projets .bonjour-vue.projet:has(.projet-nom img[src*="steeve"])::before{background-image:url(/basic/img/portfolio/steevebenoit.jpg)}
 /* portfolio */
 html body .portfolio{padding-top:var(--entete)!important}
 html body .portfolio>header{width:100%;max-width:960px;margin-inline:auto!important;padding-inline:20px!important;text-align:left}
@@ -1207,3 +1207,42 @@ html body .accroche+.tarifs #commande .choix-anims .scene>*{zoom:.7}
 html body .accroche+.tarifs #commande .choix-anims label *{text-align:left}
 html body .accroche+.tarifs #commande .choix-anims .scene,html body .accroche+.tarifs #commande .choix-anims .scene *{text-align:center}
 @media(max-width:560px){html body .accroche+.tarifs #commande .cases.choix-anims{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* >>> menu-projets */
+/* menu plein écran sur téléphone : tous les noms sont affichés */
+html body .entree-tel.entree-tel .nv-nom{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important}
+html body .entree-tel.entree-tel:not([aria-current]){opacity:.55}
+/* page Projets : titre court, cartes compactes */
+html body .projets .bonjour-vue.arrivee.arrivee{padding-top:28px!important;padding-bottom:84px!important}
+html body .projets .bonjour-vue.arrivee .bonjour-phrase.bonjour-phrase{font-size:clamp(26px,3.4vw,40px)!important;max-width:18em}
+html body .projets .bonjour-ecran.bonjour-ecran{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;max-width:840px}
+html body .projets .bonjour-vue.projet.projet{min-width:0;padding-bottom:16px!important;border-radius:16px!important;gap:8px}
+html body .projets .bonjour-vue.projet.projet::before{aspect-ratio:16/9}
+html body .projets .bonjour-vue.projet.projet>:not(.fleche){margin-inline:16px!important}
+html body .projets .bonjour-vue.projet.projet .projet-nom{margin-top:6px!important;font-size:19px!important;gap:10px}
+html body .projets .bonjour-vue.projet.projet .projet-nom img{width:30px;height:30px;border-radius:7px}
+html body .projets .bonjour-vue.projet.projet .bonjour-phrase{font-size:13px!important;line-height:1.45}
+html body .projets .bonjour-vue.projet.projet .ici{font-size:12.5px!important;padding:8px 15px!important}
+@media(min-width:761px){
+  html body .projets .bonjour-vue.projet.projet:first-of-type{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr auto auto auto 1fr;justify-items:start;padding:0!important}
+  html body .projets .bonjour-vue.projet.projet:first-of-type::before{grid-column:1;grid-row:1/-1;height:100%;aspect-ratio:16/10}
+  html body .projets .bonjour-vue.projet.projet:first-of-type>:not(.fleche){grid-column:2;margin:0 22px!important}
+  html body .projets .bonjour-vue.projet.projet:first-of-type>.projet-nom{grid-row:2}
+  html body .projets .bonjour-vue.projet.projet:first-of-type>p{grid-row:3;margin-top:8px!important}
+  html body .projets .bonjour-vue.projet.projet:first-of-type>.ici{grid-row:4;margin-top:12px!important}
+}
+@media(min-width:761px){
+  html body .projets .bonjour-ecran.bonjour-ecran{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:960px}
+  html body .projets .bonjour-vue.projet.projet:first-of-type{grid-template-columns:1.35fr 1fr}
+}
+@media(max-width:760px){
+  html body .projets .bonjour-vue.projet.projet:last-of-type:nth-of-type(even){grid-column:1/-1!important}
+  html body .projets .bonjour-ecran.bonjour-ecran{padding-inline:12px!important;gap:8px!important}
+  html body .projets .bonjour-vue.projet.projet>:not(.fleche){margin-inline:10px!important}
+  html body .projets .bonjour-vue.projet.projet:first-of-type>:not(.fleche){margin-inline:16px!important}
+  html body .projets .bonjour-vue.projet.projet:not(:first-of-type) .projet-nom{font-size:15px!important;gap:7px}
+  html body .projets .bonjour-vue.projet.projet:not(:first-of-type) .projet-nom img{width:22px;height:22px;border-radius:5px}
+  html body .projets .bonjour-vue.projet.projet:not(:first-of-type) .bonjour-phrase{font-size:11.5px!important}
+  html body .projets .bonjour-vue.projet.projet .ici{font-size:11.5px!important;padding:7px 12px!important}
+}
+/* <<< menu-projets */
