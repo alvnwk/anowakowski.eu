@@ -61,6 +61,19 @@
   root.addEventListener('mouseleave',rest);
   addEventListener('pointercancel',rest);addEventListener('dragstart',rest);addEventListener('pagehide',rest);
 })();
+;/* zoom de la page */
+(function(){
+  function appliquer(v){
+    v=Math.max(70,Math.min(150,v));window.nvZoomValeur=v;
+    document.documentElement.style.setProperty('--nv-zoom',v/100);
+    var e=document.querySelector('.nv-zoom-valeur');if(e)e.textContent=v+' %';
+    try{localStorage.setItem('zoom',v)}catch(x){}
+    dispatchEvent(new Event('resize'));
+  }
+  window.nvZoom=function(pas){appliquer(pas?(window.nvZoomValeur||100)+pas:100)};
+  var v=100;try{v=+localStorage.getItem('zoom')||100}catch(x){}
+  appliquer(v);
+})();
 ;/* projets en livres : un clic sur un livre affiche sa fiche */
 (function(){
   var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -82,7 +95,7 @@
     x.onclick=fermer;f.onclick=function(e){if(e.target===f)fermer()};
     document.addEventListener('keydown',touche);addEventListener('popstate',fermer);x.focus({preventScroll:true});
   }
-  var teintes={nova:['#141414','#f4f2ec'],auralys:['#6b4cc0','#fff'],escld:['#152a4e','#f4efe2'],arche:['#ebe4d4','#101e35'],consilium:['#6e2334','#f6ecdd']};
+  var teintes={nova:['#141414','#f4f2ec'],auralys:['#6b4cc0','#fff'],escld:['#152a4e','#f4efe2'],arche:['#ebe4d4','#101e35'],consilium:['#152a4e','#f4efe2']};
   var marques={nova:'nova.svg',auralys:'auralys.png',escld:'escld.svg',arche:'arche.svg',consilium:'escld.svg'};
   function monter(r){
     var source=r.getAttribute('data-projets');if(!source||r.nvMonte)return;
