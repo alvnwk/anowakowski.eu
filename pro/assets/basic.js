@@ -73,6 +73,33 @@
   var v=100;try{v=+localStorage.getItem('zoom-pro')||100}catch(x){}
   appliquer(v);
 })();
+;/* questions : ouverture et fermeture en douceur */
+(function(){
+  var doux=matchMedia('(prefers-reduced-motion:reduce)');
+  function basculer(d,ouvrir){
+    var s=d.querySelector('summary'),de=d.offsetHeight;
+    if(d.nvAnim)d.nvAnim.cancel();
+    d.open=false;var ferme=d.offsetHeight;
+    d.open=true;var a=ouvrir?d.offsetHeight:ferme;
+    d.nvVers=ouvrir;d.style.overflow='hidden';
+    var anim=d.nvAnim=d.animate([{height:de+'px'},{height:a+'px'}],{duration:520,easing:'cubic-bezier(.33,.0,.2,1)',fill:'forwards'});
+    Array.prototype.forEach.call(d.children,function(c){
+      if(c!==s&&c.animate)c.animate(ouvrir?[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}]:[{opacity:1},{opacity:0}],{duration:ouvrir?520:300,delay:ouvrir?90:0,easing:'ease',fill:'backwards'});
+    });
+    anim.onfinish=function(){d.open=ouvrir;d.style.overflow='';anim.cancel();d.nvAnim=null};
+  }
+  document.addEventListener('click',function(e){
+    var s=e.target.closest&&e.target.closest('main details>summary');if(!s||doux.matches)return;
+    var d=s.parentNode;if(!d.animate)return;
+    e.preventDefault();
+    // le navigateur fermerait d'un coup les autres questions du même groupe : on le fait nous-mêmes
+    var nom=d.getAttribute('name');
+    if(nom){Array.prototype.forEach.call(document.querySelectorAll('details[name="'+nom+'"]'),function(x){x.removeAttribute('name');x.setAttribute('data-groupe',nom)})}
+    var ouvrir=d.nvAnim?!d.nvVers:!d.open,groupe=d.getAttribute('data-groupe');
+    if(ouvrir&&groupe)Array.prototype.forEach.call(document.querySelectorAll('details[data-groupe="'+groupe+'"]'),function(x){if(x!==d&&(x.nvAnim?x.nvVers:x.open))basculer(x,false)});
+    basculer(d,ouvrir);
+  });
+})();
 ;/* projets en livres : un clic sur un livre affiche sa fiche */
 (function(){
   var reduit=matchMedia('(prefers-reduced-motion:reduce)').matches;
