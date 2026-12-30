@@ -1263,3 +1263,8 @@ html body .projets .bonjour-vue.projet.projet a.ici::after{content:"";position:a
 html body .projets .bonjour-vue.projet.projet a.ici:is(:hover,:focus-visible)::after{left:130%;transition:left .7s ease!important}
 @media(prefers-reduced-motion:reduce){html body .projets .bonjour-vue.projet.projet a.ici.visiter:is(a,:hover,:focus-visible),html body .projets .bonjour-vue.projet.projet a.ici::after{transition:none!important;translate:none!important}}
 /* <<< menu-projets */
+
+/* >>> fond-blanc */
+/* fond blanc pur ; les cartes passent en gris très léger pour rester visibles */
+:root:not([data-theme=dark]){--carte:#f5f5f5!important}
+/* <<< fond-blanc */

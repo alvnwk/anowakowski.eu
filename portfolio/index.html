@@ -26,7 +26,7 @@
     <script>
       // couleurs et mode nuit posés avant le premier affichage : pas d'éclair au chargement
       try {
-        var html = document.documentElement, hex = /^#[0-9a-f]{6}$/i, c = { primaire: '#f7f6f3', secondaire: '#0e0e0e' };
+        var html = document.documentElement, hex = /^#[0-9a-f]{6}$/i, c = { primaire: '#ffffff', secondaire: '#0e0e0e' };
         var choix = JSON.parse(localStorage.getItem('basic-couleurs'));
         if (choix && hex.test(choix.primaire) && hex.test(choix.secondaire)) {
           c = choix;
@@ -38,9 +38,9 @@
         document.querySelector('meta[name="theme-color"]').setAttribute('content', nuit ? c.secondaire : c.primaire);
       } catch {}
     </script>
-    <script type="module" crossorigin src="/basic/assets/index-28716152.js"></script>
+    <script type="module" crossorigin src="/basic/assets/index-6201b151.js"></script>
     <link rel="stylesheet" crossorigin href="/basic/assets/index-2d28591a.css">
-    <link rel="stylesheet" href="/basic/assets/basic.css?v=00f09e80">
+    <link rel="stylesheet" href="/basic/assets/basic.css?v=9005bf7e">
     <script src="/basic/assets/basic.js?v=7456f9d0"></script>
     <link rel="stylesheet" href="/anims/anims.css?v=dfb5aa63">
     <script defer src="/anims/anims.js?v=19a057de"></script>
