@@ -949,3 +949,167 @@ html body .pro .pro-contact .pro-actions:not(.nv-apres):has(.nv-ic-insta:is(:hov
 .pro-actions:not(.nv-apres):has(.nv-ic-site:is(:hover,:focus-visible)) .nv-mail>.nv-mail-at{opacity:.25}
 .pro-actions:not(.nv-apres):has(.nv-ic-mail:is(:hover,:focus-visible)) .nv-mail>.nv-mail-at{color:#fff;border-bottom-color:#fff}
 .pro-actions:not(.nv-apres):has(.nv-ic-insta:is(:hover,:focus-visible)) .nv-mail>.nv-mail-at{color:#fff;border-bottom-color:#fff}
+
+/* ===== page Tarifs repensée : mêmes textes et mêmes prix, nouvelle présentation ===== */
+html body .accroche+.tarifs{display:flex!important;flex-direction:column;align-items:center;max-width:none!important;padding-inline:0!important}
+html body .accroche+.tarifs>*{box-sizing:border-box;width:100%}
+html body .accroche+.tarifs>div.ecran>header{text-align:center!important}
+html body .accroche+.tarifs>div.ecran>header h2{margin-inline:auto!important;max-width:15em;text-wrap:balance}
+html body .accroche+.tarifs>:is(.cartes,.detail-offres,#options){max-width:1120px!important;margin-inline:auto!important;padding-inline:20px!important}
+html body .accroche+.tarifs>:is(.comparaison,#questions,#commande,.intro-speciales,.bloc:last-child){max-width:880px!important;margin-inline:auto!important;padding-inline:20px!important}
+html body .accroche+.tarifs>p.note{max-width:1080px;margin:10px auto 0!important;padding-inline:20px;text-align:center}
+html body .accroche+.tarifs>.bloc{border:0!important;margin-top:96px!important;padding-block:0!important;min-height:0!important}
+html body .accroche+.tarifs>.bloc>div{width:100%;max-width:none;margin-inline:auto}
+html body .accroche+.tarifs .bloc h2.grand-titre{text-align:center;margin:0 auto 32px!important;font-size:clamp(28px,3.4vw,42px)!important;letter-spacing:-.035em!important;text-wrap:balance}
+html body .accroche+.tarifs .bloc .etiquette{display:none}
+
+/* les trois offres, à cheval sur le fondu */
+html body .accroche+.tarifs>.cartes{position:relative;z-index:1;margin-top:-96px!important;margin-bottom:0;gap:18px;align-items:stretch}
+html body .accroche+.tarifs .cartes>li{display:flex;flex-direction:column;min-height:0!important;padding:0!important}
+html body .accroche+.tarifs .cartes .carte{flex:1;display:flex;flex-direction:column;width:100%;box-sizing:border-box;padding:32px 28px!important;box-shadow:0 18px 44px rgba(10,10,10,.12)!important}
+html body .accroche+.tarifs .cartes .carte.claire{box-shadow:0 26px 60px rgba(10,10,10,.34)!important}
+html body .accroche+.tarifs .carte-rang{display:flex;justify-content:flex-start;margin:0}
+html body .accroche+.tarifs .carte-rang>span:first-child{display:none}
+html body .accroche+.tarifs .carte-rang>span:last-child{padding:6px 14px;border-radius:99px;font-size:12px;letter-spacing:.02em;border:1px solid var(--trait)}
+html body .accroche+.tarifs .cartes .carte.claire .carte-rang>span:last-child{background:#f7f6f3;color:#0e0e0e!important;border-color:#f7f6f3!important}
+html body .accroche+.tarifs .carte-montant{font-size:clamp(44px,4.4vw,58px)!important;letter-spacing:-.045em;line-height:1;margin:26px 0 0}
+html body .accroche+.tarifs .carte-montant .ttc{display:block;margin-top:10px;font-size:11px;font-weight:500;letter-spacing:0;opacity:.7}
+html body .accroche+.tarifs .carte-nom{margin:20px 0 0;font-size:17px;line-height:1.4;min-height:2.8em}
+html body .accroche+.tarifs .carte-atouts{margin:20px 0 28px;padding:20px 0 0;list-style:none;border-top:1px solid var(--trait)}
+html body .accroche+.tarifs .carte-atouts li{position:relative;margin:0 0 12px;padding:0 0 0 28px;border:0;font-size:14.5px;line-height:1.5}
+html body .accroche+.tarifs .carte-atouts li::before{content:"";position:absolute;left:0;top:.18em;width:16px;height:16px;background:currentColor;-webkit-mask:var(--coche) center/contain no-repeat;mask:var(--coche) center/contain no-repeat}
+html body .accroche+.tarifs .cartes button.pastille{margin-top:auto!important;width:100%;justify-content:center;padding:14px 20px!important;font-size:15px}
+
+/* ce que comprend chaque offre */
+html body .accroche+.tarifs .detail-offres>div{max-width:none}
+html body .accroche+.tarifs .detail-offres table{border-collapse:separate;border-spacing:0;background:var(--carte);border-radius:20px;margin:0 0 14px}
+html body .accroche+.tarifs .detail-offres :is(th,td){border:0;border-top:1px solid var(--trait);padding:15px 12px}
+html body .accroche+.tarifs .detail-offres thead th{border-top:0;padding-block:22px}
+html body .accroche+.tarifs .detail-offres tr>:first-child{padding-left:26px;width:46%}
+html body .accroche+.tarifs .detail-offres tr>:nth-child(3){background:color-mix(in srgb,var(--encre) 5.5%,transparent)}
+html body .accroche+.tarifs .detail-offres thead strong{font-size:clamp(16px,2vw,24px);letter-spacing:-.03em}
+html body .accroche+.tarifs .detail-offres td{font-weight:600}
+html body .accroche+.tarifs .detail-offres td span[role=img]{display:inline-block;width:18px;height:18px;font-size:0;vertical-align:middle;background:var(--encre);-webkit-mask:var(--coche) center/contain no-repeat;mask:var(--coche) center/contain no-repeat}
+html body .accroche+.tarifs .detail-offres td span[role=img]:is([aria-label="Non compris"],[aria-label="Not included"]){width:12px;height:2px;border-radius:2px;opacity:.28;-webkit-mask:none;mask:none}
+html body .accroche+.tarifs .detail-offres .note{text-align:center}
+
+/* options : des cartes */
+html body .accroche+.tarifs .rangees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:0;padding:0;border:0}
+html body .accroche+.tarifs .rangees li{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin:0;padding:26px 24px;border:0;border-radius:20px;background:var(--carte)}
+html body .accroche+.tarifs .rangees .rangee-prix{margin:0;font-size:34px;font-weight:700;letter-spacing:-.04em;line-height:1}
+html body .accroche+.tarifs .rangees .ttc{display:block;margin-top:8px;font-size:11px;font-weight:500;letter-spacing:0;opacity:.65}
+html body .accroche+.tarifs .rangees li>p:not(.rangee-prix){margin:0;font-size:15px;line-height:1.55}
+
+/* comparaison */
+html body .accroche+.tarifs .comparaison{text-align:center}
+html body .accroche+.tarifs .comparaison-phrase{margin:0 auto 28px;font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+html body .accroche+.tarifs .comparaison table{width:100%;text-align:left;border:0;border-radius:20px;background:var(--carte)}
+html body .accroche+.tarifs .comparaison thead th{background:#0e0e0e;color:#f7f6f3;padding:15px 20px}
+html body .accroche+.tarifs .comparaison tbody tr{background:none}
+html body .accroche+.tarifs .comparaison tbody :is(th,td){padding:18px 20px;vertical-align:middle;border-color:var(--trait)}
+html body .accroche+.tarifs .comparaison td strong{font-size:24px;letter-spacing:-.03em}
+
+/* questions, demandes spéciales */
+html body .accroche+.tarifs .questions{border:0;background:none}
+html body .accroche+.tarifs>.intro-speciales{order:1;margin-top:96px!important;padding:40px 28px!important;border:0;border-radius:24px;background:var(--carte);text-align:center}
+html body .accroche+.tarifs>#commande{order:2}
+html body .accroche+.tarifs>#commande~*{order:3}
+
+/* formulaire */
+html body .accroche+.tarifs>#commande{max-width:920px!important;width:calc(100% - 40px)!important;padding:44px clamp(20px,4vw,48px)!important;border:0!important;border-radius:24px!important;background:var(--carte)!important;text-align:left}
+html body .accroche+.tarifs #commande :is(input:not([type=checkbox]),select,textarea){box-sizing:border-box;width:100%;padding:13px 14px;border:1px solid var(--trait);border-radius:12px!important;background:var(--fond);color:var(--encre)}
+html body .accroche+.tarifs #commande .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;border:0;padding:0;margin:0;min-width:0}
+html body .accroche+.tarifs #commande .cases legend{margin-bottom:10px}
+html body .accroche+.tarifs #commande .cases label{display:flex;align-items:flex-start;gap:12px;margin:0;padding:16px;border:1px solid var(--trait);border-radius:14px;background:var(--fond);font-size:13.5px;line-height:1.5;cursor:pointer}
+html body .accroche+.tarifs #commande .cases label:has(:checked){border-color:var(--encre);box-shadow:0 0 0 1px var(--encre)}
+html body .accroche+.tarifs #commande .cases input{flex:none;width:17px;height:17px;margin-top:2px;accent-color:var(--encre)}
+html body .accroche+.tarifs #commande .cases strong{display:block;font-size:16px}
+html body .accroche+.tarifs #commande .cases .ttc{display:block;font-size:10.5px;font-weight:500;opacity:.65}
+html body .accroche+.tarifs #commande .estimation{grid-column:1/-1;padding:20px 22px;border:0;border-radius:16px;background:#0e0e0e;color:#f7f6f3}
+html body .accroche+.tarifs #commande .estimation :is(p,strong,span,small,li,dt,dd){color:#f7f6f3}
+html body .accroche+.tarifs #commande form>button{justify-self:center;padding:15px 34px;border:0;border-radius:99px;background:var(--encre);color:var(--fond)}
+html body .accroche+.tarifs #commande .remarque{text-align:center}
+
+/* mentions : discrètes */
+html body .accroche+.tarifs>.bloc:last-child{font-size:13px;color:var(--gris);text-align:center}
+html body .accroche+.tarifs>.bloc:last-child h2.grand-titre{font-size:18px!important;letter-spacing:-.01em!important;margin-bottom:12px!important}
+html body .accroche+.tarifs>.bloc:last-child .mentions-activite p{margin:0 0 4px;font-size:13px}
+
+:root{--coche:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+
+@media(max-width:860px){
+  html body .accroche+.tarifs>.cartes{grid-template-columns:minmax(0,1fr)!important;margin-top:-80px!important}
+  html body .accroche+.tarifs .carte-nom{min-height:0}
+  html body .accroche+.tarifs .detail-offres tr>:first-child{padding-left:12px;width:43%}
+  html body .accroche+.tarifs .detail-offres :is(th,td){padding:11px 3px}
+  html body .accroche+.tarifs .comparaison tbody :is(th,td),html body .accroche+.tarifs .comparaison thead th{padding:12px 10px}
+  html body .accroche+.tarifs>.bloc{margin-top:64px!important}
+}
+html body .accroche+.tarifs>div.ecran>header h2.grand-titre{text-align:center!important;margin-inline:auto!important;width:100%}
+html body .accroche+.tarifs #commande form>button[type=submit]{border-radius:99px!important}
+html body .accroche+.tarifs .detail-offres .note{max-width:none;margin-inline:auto}
+
+/* ----- version resserrée ----- */
+html body .accroche+.tarifs>.bloc{margin-top:64px!important}
+html body .accroche+.tarifs .bloc h2.grand-titre{font-size:clamp(24px,2.6vw,32px)!important;margin-bottom:22px!important}
+html body .accroche+.tarifs>:is(.cartes,#options){max-width:920px!important}
+html body .accroche+.tarifs>.detail-offres{max-width:800px!important}
+html body .accroche+.tarifs>:is(.comparaison,#questions){max-width:760px!important}
+/* offres */
+html body .accroche+.tarifs>.cartes{gap:12px}
+html body .accroche+.tarifs .cartes .carte{padding:22px 20px!important}
+html body .accroche+.tarifs .carte-rang>span:last-child{padding:4px 11px;font-size:11px}
+html body .accroche+.tarifs .carte-montant{font-size:clamp(32px,3vw,40px)!important;margin-top:16px}
+html body .accroche+.tarifs .carte-montant .ttc{margin-top:6px;font-size:10px}
+html body .accroche+.tarifs .carte-nom{margin-top:12px;font-size:14.5px}
+html body .accroche+.tarifs .carte-atouts{margin:14px 0 18px;padding-top:14px}
+html body .accroche+.tarifs .carte-atouts li{margin-bottom:6px;padding-left:23px;font-size:13px;line-height:1.45}
+html body .accroche+.tarifs .carte-atouts li::before{width:13px;height:13px}
+html body .accroche+.tarifs .cartes button.pastille{padding:10px 16px!important;font-size:13.5px}
+/* tableau */
+html body .accroche+.tarifs .detail-offres table{font-size:13px;line-height:1.35;border-radius:16px}
+html body .accroche+.tarifs .detail-offres :is(th,td){padding-block:8px}
+html body .accroche+.tarifs .detail-offres thead th{padding-block:12px}
+html body .accroche+.tarifs .detail-offres tr>:first-child{padding-left:18px}
+html body .accroche+.tarifs .detail-offres thead strong{font-size:clamp(14px,1.4vw,17px)}
+html body .accroche+.tarifs .detail-offres td span[role=img]:not([aria-label="Non compris"],[aria-label="Not included"]){width:14px;height:14px}
+/* comparaison, options, questions */
+html body .accroche+.tarifs .comparaison-phrase{font-size:clamp(19px,1.8vw,23px);margin-bottom:18px}
+html body .accroche+.tarifs .comparaison thead th{padding:10px 16px;font-size:13px}
+html body .accroche+.tarifs .comparaison tbody :is(th,td){padding:10px 16px;font-size:14px}
+html body .accroche+.tarifs .comparaison td strong{font-size:18px}
+html body .accroche+.tarifs .rangees{gap:10px}
+html body .accroche+.tarifs .rangees li{gap:8px;padding:18px 18px;border-radius:14px}
+html body .accroche+.tarifs .rangees .rangee-prix{font-size:24px}
+html body .accroche+.tarifs .rangees li>p:not(.rangee-prix){font-size:13.5px}
+html body .accroche+.tarifs .questions summary{padding-block:13px!important;font-size:15px}
+html body .accroche+.tarifs>.intro-speciales{max-width:760px!important;margin-top:64px!important;padding:26px 24px!important}
+/* formulaire */
+html body .accroche+.tarifs>#commande{max-width:660px!important;padding:28px clamp(18px,3vw,32px)!important;border-radius:20px!important}
+html body .accroche+.tarifs #commande form{gap:14px 14px}
+html body .accroche+.tarifs #commande .champ{gap:6px;font-size:13px}
+html body .accroche+.tarifs #commande :is(input:not([type=checkbox]),select,textarea){padding:9px 12px;font-size:14px;border-radius:10px!important}
+html body .accroche+.tarifs #commande textarea{height:92px}
+html body .accroche+.tarifs #commande .cases{gap:8px}
+html body .accroche+.tarifs #commande .cases label{gap:10px;padding:10px 12px;border-radius:11px;font-size:12px;line-height:1.4}
+html body .accroche+.tarifs #commande .cases input{width:15px;height:15px}
+html body .accroche+.tarifs #commande .cases strong{font-size:14px}
+html body .accroche+.tarifs #commande .cases .ttc{font-size:9.5px}
+html body .accroche+.tarifs #commande .estimation{padding:14px 16px;border-radius:12px;font-size:13px}
+html body .accroche+.tarifs #commande form>button[type=submit]{padding:11px 26px}
+html body .accroche+.tarifs #commande .remarque{font-size:12.5px}
+@media(max-width:860px){html body .accroche+.tarifs>.bloc{margin-top:48px!important}}
+html body .accroche+.tarifs .rangees{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+html body .accroche+.tarifs #commande .cases{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+html body .accroche+.tarifs #commande .cases .ttc{display:inline;margin-left:6px}
+
+/* ----- boutons : portfolio, demandes spéciales, animations ----- */
+html body .accroche+.tarifs a:is(.ici,.lien-creations,.voir-anims){display:inline-flex;align-items:center;justify-content:center;border-radius:999px!important;font-family:var(--font-sans);font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;box-shadow:none;transition:background-color .25s,color .25s,translate .25s,box-shadow .25s!important}
+html body .accroche+.tarifs .intro-speciales a.ici{margin:18px 0 0;padding:14px 28px!important;font-size:14.5px;background:var(--encre)!important;color:var(--fond)!important;border:1.5px solid var(--encre)!important}
+html body .accroche+.tarifs .intro-speciales a.ici:hover{background:transparent!important;color:var(--encre)!important;translate:0 -2px!important}
+html body .accroche+.tarifs :is(p.creations){line-height:2.8}
+html body .accroche+.tarifs a.lien-creations{margin-left:8px;padding:8px 18px!important;font-size:13px;background:transparent!important;color:var(--encre)!important;border:1.5px solid var(--encre)!important;vertical-align:middle}
+html body .accroche+.tarifs a.voir-anims{margin-left:6px;padding:6px 13px!important;font-size:11.5px;background:transparent!important;color:var(--encre)!important;border:1px solid color-mix(in srgb,var(--encre) 35%,transparent)!important}
+html body .accroche+.tarifs a:is(.lien-creations,.voir-anims):hover{background:var(--encre)!important;color:var(--fond)!important;border-color:var(--encre)!important;translate:0 -2px!important}
+html body .accroche+.tarifs a:is(.ici,.lien-creations,.voir-anims):focus-visible{outline:2px solid var(--encre);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html body .accroche+.tarifs a:is(.ici,.lien-creations,.voir-anims){transition:none!important;translate:none!important}}
