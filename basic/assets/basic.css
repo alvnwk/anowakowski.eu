@@ -1464,4 +1464,27 @@ html body main .nvp.nvp-portfolio aside.nv-gros li:hover .signe.s3 svg{transform
 @media(prefers-reduced-motion:reduce){html body main .nvp.nvp-portfolio aside.nv-gros li,html body main .nvp.nvp-portfolio aside.nv-gros li::before,html body main .nvp.nvp-portfolio aside.nv-gros li *{transition:none!important}}
 html body main .nvp.nvp-portfolio aside.nv-gros li:hover>.haut>span{color:#7d7c78!important;-webkit-text-fill-color:#7d7c78!important}
 html body main .nvp.nvp-portfolio aside.nv-gros ul>li:hover>p{color:#3d3d3a!important;-webkit-text-fill-color:#3d3d3a!important;opacity:1!important}
+/* comparaison des prix : de l'air autour du titre, du tableau et de la source */
+html body main .tarifs.tarifs>section.bloc.comparaison.comparaison{padding-block:64px!important;margin-block:48px!important}
+html body main .tarifs.tarifs>section.comparaison.comparaison h2{margin-bottom:36px!important}
+html body main .tarifs.tarifs>section.comparaison.comparaison table :is(th,td){padding-block:20px!important}
+html body main .tarifs.tarifs>section.comparaison.comparaison table+*{margin-top:28px!important}
+@media(max-width:760px){html body main .tarifs.tarifs>section.bloc.comparaison.comparaison{padding-block:44px!important;margin-block:32px!important}}
+/* formulaire de commande : plus d'air */
+html body main .tarifs.tarifs>section.commande.commande{max-width:760px!important;width:100%;margin:112px auto!important;padding:52px 56px!important;border-radius:clamp(24px,3vw,36px)!important}
+:root:not([data-theme=dark]) body main .tarifs.tarifs>section.commande.commande::before{top:-48px!important;bottom:-48px!important}
+html body main .commande.commande h2{margin:0 0 36px!important}
+html body main .commande.commande form{gap:24px 20px!important}
+html body main .commande.commande form .champ{gap:10px!important}
+html body main .commande.commande form :is(input:not([type=checkbox]),select,textarea){padding:14px 16px!important;border-radius:12px!important;font-size:15px!important}
+html body main .commande.commande fieldset.cases{gap:12px!important;margin-block:6px!important}
+html body main .commande.commande fieldset.cases legend{margin-bottom:12px!important}
+html body main .commande.commande fieldset.cases label{gap:12px!important;padding:16px!important;border-radius:14px!important}
+html body main .commande.commande fieldset.cases label>span{font-size:13px!important;line-height:1.55!important}
+html body main .commande.commande .estimation{padding:20px 22px!important;border-radius:14px!important}
+html body main .commande.commande button.ici{padding:15px 28px!important;margin-top:6px}
+html body main .commande.commande .remarque{margin-top:18px!important;line-height:1.7}
+@media(max-width:760px){html body main .tarifs.tarifs>section.commande.commande{margin:72px auto!important;padding:32px 20px!important}:root:not([data-theme=dark]) body main .tarifs.tarifs>section.commande.commande::before{top:-28px!important;bottom:-28px!important}}
+html body main#contenu#contenu .tarifs.tarifs>section.commande.commande{max-width:820px!important;width:100%!important;padding:52px 60px!important;box-sizing:border-box}
+@media(max-width:760px){html body main#contenu#contenu .tarifs.tarifs>section.commande.commande{padding:32px 20px!important}html body main#contenu#contenu .commande.commande fieldset.cases{grid-template-columns:1fr!important}html body main#contenu#contenu .commande.commande fieldset.cases label{grid-column:1/-1}}
 /* <<< pages */
