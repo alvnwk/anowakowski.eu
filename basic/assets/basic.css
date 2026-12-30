@@ -1283,27 +1283,38 @@ html body .nvp h2{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.025e
 html body .nvp p{margin:0;font-size:13.5px;line-height:1.5;opacity:.72}
 html body .nvp .btn{display:inline-flex;align-items:center;margin-top:auto;padding:10px 18px;border:1.5px solid var(--encre);border-radius:99px;background:var(--encre);color:var(--fond);font:600 13px/1.3 var(--font-sans);transition:background-color .25s,color .25s,translate .25s,box-shadow .25s!important}
 html body .nvp .btn:is(:hover,:focus-visible){background:transparent;color:var(--encre);translate:0 -3px!important;box-shadow:0 8px 18px rgba(14,14,14,.16)}
-/* portfolio */
-html body .nvp-portfolio>section{grid-template-columns:repeat(3,minmax(0,1fr))}
-html body .nvp-portfolio .carte{padding:0 0 18px}
-html body .nvp-portfolio .carte>:not(.vue){margin-inline:16px}
-html body .nvp .vue{position:relative;display:block;align-self:stretch;aspect-ratio:16/10;overflow:hidden;background:var(--pale)}
-html body .nvp .vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .6s ease!important}
-html body .nvp .vue img.tel{inset:auto 10px -6px auto;width:23%;height:auto;aspect-ratio:9/17;border:3px solid #0e0e0e;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.3);translate:0 115%;transition:translate .45s cubic-bezier(.2,.8,.2,1)!important}
-html body .nvp .carte:is(:hover,:focus-within) .vue img:not(.tel){scale:1.05}
-html body .nvp .carte:is(:hover,:focus-within) .vue img.tel{translate:0 0}
-html body .nvp .nom{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:17px}
-html body .nvp .nom img{width:28px;height:28px;border-radius:7px}
-html body .nvp .adresse{font-size:11.5px;opacity:.55}
-html body .nvp-portfolio .btn{margin-top:auto}
+/* portfolio : cartes noires, dans l'esprit de novacorporate.eu */
+html body main>.nvp.nvp-portfolio>header{background:none;border-radius:0;color:var(--encre);padding:48px max(20px,calc(50% - 560px)) 0}
+html body .nvp.nvp-portfolio>header h1{margin:14px 0 0;max-width:none;text-align:left;font-size:clamp(34px,5.6vw,72px);color:var(--encre)!important}
+html body .nvp .oeil{display:flex;align-items:center;gap:12px;margin:0;font:600 11px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+html body .nvp .oeil b{padding:4px 9px;border:1px solid color-mix(in srgb,var(--encre) 30%,transparent);border-radius:99px;letter-spacing:.05em}
+html body .nvp .indice{margin:16px 0 0;font:600 11px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;opacity:.5}
+html body .nvp.nvp-portfolio>section{max-width:1160px;margin-top:36px;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+html body .nvp .poster{position:relative;display:flex;flex-direction:column;min-width:0;min-height:420px;padding:26px;border:1px solid transparent;border-radius:26px;background:#0e0e0e;color:#f2f1ed;transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s!important}
+:root[data-theme=dark] body .nvp .poster{background:#191919;border-color:rgba(255,255,255,.09)}
+html body .nvp .poster:is(:hover,:focus-visible){translate:0 -8px!important;box-shadow:0 24px 44px rgba(0,0,0,.28)}
+html body .nvp .poster:focus-visible{outline:3px solid #3f7be8;outline-offset:3px}
+html body .nvp .haut{display:flex;justify-content:space-between;font:600 11px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;opacity:.5}
+html body .nvp .marque{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:170px;margin:16px 0}
+html body .nvp .marque .logo{width:104px;height:104px;border-radius:24px;transition:opacity .3s,scale .35s!important}
+html body .nvp .marque .vu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px;opacity:0;scale:.96;transition:opacity .3s,scale .35s!important}
+html body .nvp .poster:is(:hover,:focus-visible) .vu{opacity:1;scale:1}
+html body .nvp .poster:is(:hover,:focus-visible) .logo{opacity:0;scale:.8}
+html body .nvp .poster h2{font-size:31px;letter-spacing:-.04em;color:inherit}
+html body .nvp .poster p{margin-top:8px;min-height:4.5em;font-size:13.5px}
+html body .nvp .poster .dom{margin-top:14px;font:600 11px/1.4 var(--font-sans);letter-spacing:.18em;text-transform:uppercase;overflow-wrap:anywhere}
 @media(max-width:760px){
   html body main>.nvp>header{border-radius:0 0 24px 24px}
   html body .nvp>section{padding:0 12px;gap:8px}
-  html body .nvp-portfolio>section{grid-template-columns:repeat(2,minmax(0,1fr))}
-  html body .nvp-portfolio .carte>:not(.vue){margin-inline:10px}
-  html body .nvp-portfolio p{font-size:11.5px}
-  html body .nvp-portfolio .nom{font-size:14px;gap:7px}
-  html body .nvp-portfolio .nom img{width:22px;height:22px}
+  html body .nvp.nvp-portfolio>section{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:24px}
+  html body main>.nvp.nvp-portfolio>header{padding:32px 16px 0}
+  html body .nvp .poster{min-height:0;padding:14px;border-radius:18px}
+  html body .nvp .haut span+span{display:none}
+  html body .nvp .marque{min-height:96px;margin:10px 0}
+  html body .nvp .marque .logo{width:60px;height:60px;border-radius:14px}
+  html body .nvp .poster h2{font-size:18px}
+  html body .nvp .poster p{min-height:0;font-size:11.5px}
+  html body .nvp .poster .dom{margin-top:auto;padding-top:10px;font-size:9.5px;letter-spacing:.1em}
   html body .nvp .btn{padding:8px 13px;font-size:11.5px}
 }
 @media(prefers-reduced-motion:reduce){html body .nvp *,html body .nvp *::after{animation:none!important;transition:none!important}}
@@ -1345,4 +1356,46 @@ html body main .anims.anims>.intro{margin-top:-1px!important;padding-top:1px!imp
 :root[data-theme=dark] body .accroche+.tarifs>div.ecran>header::before{background:var(--fond)}
 :root[data-theme=dark] body main .anims>.intro{background:var(--fond)!important}
 @media(max-width:760px){html body main .nv-hero,html body main .anims>.intro,html body .accroche+.tarifs>div.ecran>header::before{border-radius:0 0 24px 24px}}
+/* ===== le style Nova sur tout le site : titres à gauche, repère numéroté, cartes noires ===== */
+/* repères au-dessus des titres */
+html body .nvp-moi>header h1::before,html body main .anims>h1::before{display:block;margin-bottom:18px;font:600 11px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;opacity:.6;color:var(--encre);-webkit-text-fill-color:var(--encre)}
+html body .nvp-moi>header h1::before{content:"01   Myself"}
+html body main .anims>h1::before{content:"01   Animations"}
+html body main .anims.speciales-page>h1::before{content:"01   Offres"}
+html:lang(en) body main .anims.speciales-page>h1::before{content:"01   Offers"}
+html body main section.pro{counter-reset:repere}
+html body main .pro .nv-h2{counter-increment:repere}
+html body main .pro .nv-h2::before{content:counter(repere,decimal-leading-zero);display:table;margin-bottom:14px;padding:5px 10px;border:1px solid color-mix(in srgb,var(--encre) 30%,transparent);border-radius:99px;font:600 11px/1 var(--font-sans);letter-spacing:.05em}
+/* plus de bandeau noir : titres sur le fond de la page, alignés à gauche */
+html body main>.nvp>header{background:none!important;border-radius:0!important;color:var(--encre);padding:48px max(20px,calc(50% - 430px)) 0!important}
+html body main>.nvp.nvp-portfolio>header{padding:48px max(20px,calc(50% - 560px)) 0!important}
+html body .nvp>header h1{margin-inline:0!important;max-width:none;text-align:left!important;color:var(--encre)!important;font-size:clamp(34px,5.6vw,72px)}
+html body .nvp.nvp-moi>section{margin-top:36px}
+html body .accroche+.tarifs>div.ecran>header::before{display:none}
+html body .accroche+.tarifs>div.ecran>header{border-image:none!important;background:none!important;padding-top:24px!important;padding-bottom:28px!important;text-align:left}
+html body main .accroche+.tarifs.tarifs>div.ecran.ecran>header :is(h2.grand-titre.grand-titre,p.etiquette.etiquette,p.etiquette span){color:var(--encre)!important;-webkit-text-fill-color:var(--encre);text-align:left!important;margin-inline:0!important}
+html body main .accroche+.tarifs.tarifs>div.ecran.ecran>header h2.grand-titre{max-width:none!important;font-size:clamp(34px,5.6vw,72px)!important;line-height:1.06}
+html body main .anims>.retour,html body main .anims>h1,html body main .anims.anims>.intro{border:0!important;box-shadow:none!important;border-image:none!important;background:none!important;border-radius:0!important;color:var(--encre)!important;text-align:left!important}
+html body main .anims>h1{font-size:clamp(34px,5.6vw,72px)}
+html body main .anims.anims>.intro{padding:0 0 32px!important;margin:0!important;opacity:.75}
+html body main .anims.anims>.intro.intro+*{margin-top:0!important}
+html body main .anims>.retour a{color:var(--encre)!important;border-color:color-mix(in srgb,var(--encre) 40%,transparent)!important}
+/* cartes noires : les éléments à l'intérieur suivent en clair */
+html body main :is(.nvp-moi .carte,.pro-etapes li,.tarifs .cartes .carte,.anims>ul>li,.offre-saas){--encre:#f2f1ed;--fond:#0e0e0e;--carte:#0e0e0e;--gris:rgba(242,241,237,.72);--trait:rgba(242,241,237,.18);--pale:rgba(242,241,237,.07);--bleu:#f2f1ed;--surbleu:#0e0e0e;--lien:#f2f1ed;background:#0e0e0e!important;color:#f2f1ed!important;border-radius:26px!important}
+:root[data-theme=dark] body main :is(.nvp-moi .carte,.pro-etapes li,.tarifs .cartes .carte,.anims>ul>li,.offre-saas){--fond:#191919;--carte:#191919;--surbleu:#191919;background:#191919!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+html body main :is(.nvp-moi .carte,.pro-etapes li,.tarifs .cartes .carte,.offre-saas) :is(h2,h3,p,li,b,strong,small,summary,.repere){color:inherit}
+html body main .tarifs .cartes .carte.claire{outline:2px solid var(--secondaire);outline-offset:5px}
+:root[data-theme=dark] body main .tarifs .cartes .carte.claire{outline-color:#f2f1ed}
+html body main .anims>ul>li{overflow:hidden}
+html body main .anims>ul>li .scene{--encre:#0e0e0e;--fond:#fff;--carte:#f5f5f5;background:#ececea!important;color:#0e0e0e}
+html body main .offre-saas :is(ul.inclus,ul.modules li){background:#1b1b1b!important;color:#f2f1ed!important;border-color:rgba(255,255,255,.1)!important}
+:root[data-theme=dark] body main .offre-saas :is(ul.inclus,ul.modules li){background:#242424!important}
+@media(max-width:760px){
+  html body main>.nvp>header,html body main>.nvp.nvp-portfolio>header{padding:32px 16px 0!important}
+  html body main :is(.nvp-moi .carte,.pro-etapes li,.tarifs .cartes .carte,.anims>ul>li,.offre-saas){border-radius:18px!important}
+}
+/* tarifs : repère visible, et les offres ne recouvrent plus le titre */
+html body main .tarifs.tarifs>ul.cartes.cartes{margin-top:0!important}
+html body main .accroche+.tarifs.tarifs>div.ecran.ecran>header p.etiquette.etiquette{display:flex!important;align-items:center;gap:12px;margin:24px 0 14px!important;font:600 11px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+html body main .accroche+.tarifs>div.ecran>header p.etiquette>span{padding:4px 9px;border:1px solid color-mix(in srgb,var(--encre) 30%,transparent);border-radius:99px;letter-spacing:.05em}
 /* <<< pages */
