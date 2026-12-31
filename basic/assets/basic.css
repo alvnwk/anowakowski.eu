@@ -1395,6 +1395,13 @@ html body main .accroche+.tarifs .cartes .carte.claire::after{content:"";positio
 html body main .accroche+.tarifs>p.reduction{width:fit-content!important;max-width:calc(100% - 40px);margin:26px auto 6px!important;padding:12px 24px!important;border:1.5px solid currentColor!important;border-radius:99px!important;font-size:17px;font-weight:700;line-height:1.4;text-align:center}
 :root:not([data-theme=dark]):not([data-style]) body main .accroche+.tarifs>p.reduction{position:relative;color:#0e0e0e}
 :root:not([data-theme=dark]):not([data-style]) body main .accroche+.tarifs>p.reduction::before{content:"";position:absolute;z-index:-1;left:50%;top:-30px;bottom:-30px;width:calc(98.4vw / var(--nv-zoom,.9));translate:-50% 0;background:#f4f3ef;pointer-events:none}
+/* bouton réduction du formulaire */
+html body main #commande .reduc-choix{display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+html body main #commande .reduc-choix label{display:flex;align-items:flex-start;gap:10px;margin:0;padding:0;font-weight:400;font-size:14px;line-height:1.45;cursor:pointer}
+html body main #commande .reduc-choix input{width:16px!important;height:16px!important;min-height:0!important;flex:none;margin:2px 0 0;padding:0;accent-color:currentColor;cursor:pointer}
+html body main #commande .reduc-choix label:has(input:disabled){opacity:.45;cursor:default}
+html body main #commande .reduc-choix small{font-size:12.5px;opacity:.7;padding-left:26px}
+@media(min-width:761px){html body main #commande .reduc-choix{align-self:end;position:relative}html body main #commande .reduc-choix label{align-items:center;min-height:var(--h-offre,47px)}html body main #commande .reduc-choix input{margin:0}html body main #commande .reduc-choix small{position:absolute;top:100%;left:0;right:0}}
 html body main .anims>ul>li{overflow:hidden}
 html body main .anims>ul>li .scene{--encre:#0e0e0e;--fond:#fff;--carte:#f5f5f5;background:#ececea!important;color:#0e0e0e}
 html body main .offre-saas :is(ul.inclus,ul.modules li){background:#1b1b1b!important;color:#f1f0ec!important;border-color:rgba(255,255,255,.1)!important}
