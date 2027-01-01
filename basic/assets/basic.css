@@ -1605,3 +1605,4 @@ html body :is(#menu-style,#palette):not(#x#y#z#w){position:fixed!important;top:1
 
 /* palette : gris du mode sombre */
 html:root[data-theme=dark]:not([data-style]){--gris:#b4b3ae}
+.pro-pied p+h2{margin-top:32px}
