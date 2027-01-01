@@ -1605,4 +1605,6 @@ html body :is(#menu-style,#palette):not(#x#y#z#w){position:fixed!important;top:1
 
 /* palette : gris du mode sombre */
 html:root[data-theme=dark]:not([data-style]){--gris:#b4b3ae}
-.pro-pied p+h2{margin-top:32px}
+.petit-pied{box-sizing:border-box;max-width:960px;margin:56px auto 0;padding:28px 20px 40px;border-top:1px solid var(--trait);text-align:center;font-size:14px}
+.petit-pied a{display:inline-block;padding:8px;color:var(--gris);text-decoration:underline;text-underline-offset:4px}
+.petit-pied a:hover{color:var(--encre)}
